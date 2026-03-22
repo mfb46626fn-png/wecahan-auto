@@ -195,11 +195,11 @@ export function TRPricingAnalysisBlock() {
                                 {analysisPricing.band}
                             </h3>
                         </div>
-                        <div className="mt-6 sm:mt-0 flex flex-col sm:flex-row gap-4">
-                            <a href="#brief-form">
-                                <PrimaryButton className="bg-white hover:bg-neutral-100 text-black border-none !px-8">
+                        <div className="mt-8 sm:mt-0 flex flex-col sm:flex-row gap-4">
+                            <a href="/iletisim">
+                                <SecondaryButton className="!bg-transparent !text-white !border-white hover:!bg-white hover:!text-black transition-all duration-300 !px-10 !py-3.5 text-sm font-bold shadow-lg shadow-white/5 active:scale-95">
                                     {resolveCtaLabel(hero.primaryCta)}
-                                </PrimaryButton>
+                                </SecondaryButton>
                             </a>
                         </div>
                     </div>
