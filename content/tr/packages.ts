@@ -133,7 +133,7 @@ export const trPackagesContent: TrPackagesContent = {
         eyebrow: 'HİZMET MODELİMİZ',
         title: 'Kapsamı Belli, Aşamaları Net Otomasyon Hizmet Modeli',
         description: 'Her işletmeye aynı yapı önerilmez. Önce ihtiyaç ve süreç değerlendirilir; sonra uygun kurulum ve bakım seviyesi belirlenir.',
-        primaryCta: { label: 'Kısa Değerlendirme Al', href: '#brief-form' },
+        primaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
         secondaryCta: { label: 'Fiyatlandırma Mantığı', href: '/fiyatlandirma' },
     },
     serviceModelOverview: {
@@ -322,7 +322,7 @@ export const trPackagesContent: TrPackagesContent = {
     contactCta: {
         title: 'Sürecinize Uygun Modeli Belirleyelim',
         description: 'Hangi kurulum seviyesinin size daha çok verim sağlayacağını anlamak için kısa bir süreç özeti yeterlidir.',
-        primaryCta: { label: 'Değerlendirme Başlat', href: '#brief-form' },
+        primaryCta: { label: 'Değerlendirme Başlat', href: '/iletisim' },
         secondaryCta: { label: 'Fiyatlandırma Mantığı', href: '/fiyatlandirma' },
         helperText: 'En geç 24 saat içinde sürecinize dair bir ön değerlendirme ile dönüş yapıyoruz.',
     },

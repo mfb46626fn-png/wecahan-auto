@@ -67,18 +67,7 @@ export function TRPackagesHeroBlock() {
                             </a>
                         </div>
 
-                        <div className="mt-12 flex items-center gap-4">
-                            <div className="flex -space-x-2">
-                                {[1, 2, 3].map((i) => (
-                                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-neutral-100 flex items-center justify-center overflow-hidden">
-                                        <div className="w-full h-full bg-neutral-200" />
-                                    </div>
-                                ))}
-                            </div>
-                            <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">
-                                Şeffaf Üretim ve Bakım modeli
-                            </p>
-                        </div>
+
                     </div>
 
                     <div className="relative">
