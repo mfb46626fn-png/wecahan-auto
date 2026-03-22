@@ -103,17 +103,15 @@ export function TRContactOptionsOverviewBlock() {
                         <CardBase
                             key={option.id}
                             size="lg"
-                            className={`group relative h-full flex flex-col p-8 md:p-10 transition-all duration-500 rounded-[2.5rem] border-neutral-100 shadow-sm hover:shadow-xl hover:shadow-black/5 hover:border-neutral-900 overflow-hidden ${
-                                index === 0 ? 'bg-white ring-1 ring-neutral-200/50' : 'bg-white/60'
-                            }`}
+                            className={`group relative h-full flex flex-col p-8 md:p-10 transition-all duration-500 rounded-[2.5rem] border-neutral-100 shadow-sm hover:shadow-xl hover:shadow-black/5 hover:border-neutral-900 overflow-hidden ${index === 0 ? 'bg-white ring-1 ring-neutral-200/50' : 'bg-white/60'
+                                }`}
                         >
                             <div className="absolute top-0 right-0 w-32 h-32 bg-neutral-900/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-neutral-900/10 transition-colors" />
-                            
+
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="mb-8">
-                                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-6 shadow-inner ${
-                                        index === 0 ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-400'
-                                    }`}>
+                                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-6 shadow-inner ${index === 0 ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-400'
+                                        }`}>
                                         {option.id === 'form' && (
                                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -149,14 +147,12 @@ export function TRContactOptionsOverviewBlock() {
                                     </div>
 
                                     <div className="flex items-center justify-between group/cta">
-                                        <span className={`text-sm font-bold tracking-tight transition-colors ${
-                                            index === 0 ? 'text-neutral-900 underline underline-offset-8 decoration-neutral-200 group-hover:decoration-neutral-900' : 'text-neutral-500 group-hover:text-neutral-900'
-                                        }`}>
+                                        <span className={`text-sm font-bold tracking-tight transition-colors ${index === 0 ? 'text-neutral-900 underline underline-offset-8 decoration-neutral-200 group-hover:decoration-neutral-900' : 'text-neutral-500 group-hover:text-neutral-900'
+                                            }`}>
                                             {resolveCtaLabel(option.cta)}
                                         </span>
-                                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                                            index === 0 ? 'bg-neutral-900 text-white translate-x-0' : 'bg-neutral-100 text-neutral-400 group-hover:bg-neutral-900 group-hover:text-white'
-                                        }`}>
+                                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${index === 0 ? 'bg-neutral-900 text-white translate-x-0' : 'bg-neutral-100 text-neutral-400 group-hover:bg-neutral-900 group-hover:text-white'
+                                            }`}>
                                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                             </svg>
@@ -165,7 +161,7 @@ export function TRContactOptionsOverviewBlock() {
                                 </div>
                             </div>
 
-                            <a 
+                            <a
                                 href={typeof option.cta === 'string' ? (option.id === 'form' ? '#form' : '#') : option.cta.href}
                                 className="absolute inset-0 z-20"
                                 aria-label={resolveCtaLabel(option.cta)}
@@ -408,9 +404,9 @@ export function TRContactMainContactFormBlock() {
                                     </FormField>
                                 </div>
 
-                                <FormField 
-                                    label={fields.message.label} 
-                                    error={fieldErrors.message} 
+                                <FormField
+                                    label={fields.message.label}
+                                    error={fieldErrors.message}
                                     htmlFor="message"
                                 >
                                     <TextArea
@@ -494,11 +490,11 @@ export function TRContactWhatHappensNextBlock() {
 
                     {whatHappensNext.steps.map((step, index) => (
                         <div key={index} className="relative group">
-                            <CardBase 
+                            <CardBase
                                 size="lg"
-                                className="h-full bg-white border-neutral-100 p-8 hover:shadow-xl hover:shadow-black/5 hover:border-neutral-900 transition-all duration-500 rounded-[2rem] flex flex-col pt-16"
+                                className="h-full bg-white border-neutral-100 p-8 hover:shadow-xl hover:shadow-black/5 hover:border-neutral-900 transition-all duration-500 rounded-[2rem] flex flex-col"
                             >
-                                <div className="absolute top-6 left-8 flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-900 text-white shadow-lg shadow-black/10 group-hover:scale-110 transition-transform duration-500">
+                                <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-900 text-white shadow-lg shadow-black/10 group-hover:scale-110 transition-transform duration-500">
                                     <span className="text-sm font-black tracking-tight">
                                         0{index + 1}
                                     </span>
@@ -507,7 +503,7 @@ export function TRContactWhatHappensNextBlock() {
                                 <h3 className="text-lg font-bold text-neutral-900 mb-4 tracking-tight">
                                     {step.title}
                                 </h3>
-                                
+
                                 <BodyText size="sm" className="text-neutral-500 leading-relaxed font-medium">
                                     {step.description}
                                 </BodyText>
@@ -547,8 +543,8 @@ export function TRContactFitReminderBlock() {
                 />
 
                 <div className="grid gap-8 lg:grid-cols-2 lg:max-w-6xl lg:mx-auto">
-                    <CardBase 
-                        size="lg" 
+                    <CardBase
+                        size="lg"
                         className="flex flex-col h-full bg-neutral-50/30 border-neutral-100 shadow-sm rounded-[2.5rem] p-8 md:p-12 transition-all duration-500 hover:border-neutral-900 group"
                     >
                         <div className="flex items-center gap-4 mb-10">
@@ -579,8 +575,8 @@ export function TRContactFitReminderBlock() {
                         </ul>
                     </CardBase>
 
-                    <CardBase 
-                        size="lg" 
+                    <CardBase
+                        size="lg"
                         className="flex flex-col h-full bg-white border-neutral-100 shadow-sm rounded-[2.5rem] p-8 md:p-12 hover:bg-neutral-50/30 transition-all duration-500"
                     >
                         <div className="flex items-center gap-4 mb-10 opacity-60">
@@ -641,9 +637,9 @@ export function TRContactFaqMicroBlock() {
 
                 <div className="grid gap-6 md:grid-cols-2 max-w-6xl mx-auto">
                     {faqMicro.items.map((item, index) => (
-                        <CardBase 
+                        <CardBase
                             key={index}
-                            size="lg" 
+                            size="lg"
                             className="bg-white border-neutral-100 p-8 md:p-10 rounded-[2rem] hover:shadow-xl hover:shadow-black/5 transition-all duration-500 border-l-4 border-l-neutral-900 shadow-sm flex flex-col h-full"
                         >
                             <h3 className="text-lg font-bold text-neutral-900 mb-4 tracking-tight leading-snug">
@@ -679,13 +675,13 @@ export function TRContactContactCtaBlock() {
         <SectionWrapper className="bg-white border-t border-neutral-100">
             <ContentContainer className="py-24 md:py-32">
                 <div className="max-w-4xl mx-auto">
-                    <CardBase 
-                        size="lg" 
+                    <CardBase
+                        size="lg"
                         className="bg-neutral-900 border-neutral-800 p-10 md:p-20 text-center rounded-[3rem] overflow-hidden relative shadow-2xl shadow-black/20"
                     >
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-white/[0.05] to-transparent pointer-events-none" />
                         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-white/[0.02] rounded-full blur-[120px]" />
-                        
+
                         <div className="relative z-10">
                             <SectionHeader
                                 title={<span className="text-white">{contactCta.title}</span>}
@@ -696,16 +692,16 @@ export function TRContactContactCtaBlock() {
                             />
 
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-                                <a 
-                                    href={resolveCtaHref(contactCta.primaryCta, '#form')} 
+                                <a
+                                    href={resolveCtaHref(contactCta.primaryCta, '#form')}
                                     className="w-full sm:w-auto"
                                 >
                                     <PrimaryButton className="w-full sm:w-auto !px-12 !py-4.5 bg-white text-neutral-900 border-white hover:bg-neutral-100 shadow-xl shadow-black/10 text-sm font-bold tracking-tight">
                                         {resolveCtaLabel(contactCta.primaryCta)}
                                     </PrimaryButton>
                                 </a>
-                                <a 
-                                    href={resolveCtaHref(contactCta.secondaryCta, 'https://wa.me/')} 
+                                <a
+                                    href={resolveCtaHref(contactCta.secondaryCta, 'https://wa.me/')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full sm:w-auto"
@@ -724,7 +720,7 @@ export function TRContactContactCtaBlock() {
                         </div>
                     </CardBase>
                 </div>
-                
+
                 <div className="mt-16 text-center">
                     <p className="max-w-xl mx-auto text-[10px] font-bold text-neutral-300 uppercase tracking-[0.25em] leading-relaxed">
                         Gerçek zamanlı operasyon analizi ve dijital dönüşüm süreçlerinde <br />
