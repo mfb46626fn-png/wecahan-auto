@@ -261,8 +261,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             logicLabel: 'Automation Logic',
             operationalDesignLabel: 'Operational Flow Design',
             scenarios: [
-// Broadway
-               {
+                // Broadway
+                {
                     title: 'Inbound Lead Routing',
                     problem: 'Requests from multiple channels get lost or answered inconsistently.',
                     logic: 'Unified intake and automated routing based on basic classification.',
@@ -305,8 +305,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             description: 'Operational automation is about the outcome, not just the technology.',
             outcomeLabel: 'Operational Outcome',
             benefits: [
-// Broadway
-               {
+                // Broadway
+                {
                     title: 'Less scattered follow-up',
                     description: 'Centralized intake ensures nothing is left to memory or buried in individual inboxes.',
                 },
@@ -332,8 +332,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             expectedOutcomeLabel: 'Expected Outcome',
             customLayoutsNote: 'Custom layouts available for unique operational workflows',
             useCases: [
-// Broadway
-               {
+                // Broadway
+                {
                     context: 'Clinic Inquiry Handling',
                     problem: 'Scattered intake from WhatsApp and forms leading to inconsistent follow-up.',
                     logic: 'Clean intake and routing layer to improve visibility before the appointment stage.',
@@ -447,7 +447,7 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             eyebrow: 'Daha İyi Operasyonel Akış',
             title: 'Hizmet işletmeleri için operasyonel otomasyon sistemleri',
             description: 'Daha net iş akışları. Daha az manuel yük. Süreçlerinizin sürekli tekrarlayan çaba gerektirmeden ilerlemesini sağlayan otomasyon katmanını tasarlıyor ve kuruyoruz.',
-            primaryCta: { label: 'Bize Ulaşın', href: '/iletisim' },
+            primaryCta: { label: 'Bize Ulaşın', href: '/contact' },
             secondaryCta: { label: 'Sürecinizi Özetleyin', href: '#brief' },
             trustLine: 'Aday takibi, iletişim akışları ve iç operasyonlar.',
         },
@@ -517,8 +517,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             logicLabel: 'Otomasyon Mantığı',
             operationalDesignLabel: 'Operasyonel Akış Tasarımı',
             scenarios: [
-// Broadway
-               {
+                // Broadway
+                {
                     title: 'Gelen Aday Yönlendirme',
                     problem: 'Birden fazla kanaldan gelen talepler kayboluyor veya tutarsız yanıtlanıyor.',
                     logic: 'Birleştirilmiş giriş ve temel sınıflandırmaya dayalı otomatik yönlendirme.',
@@ -561,8 +561,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             description: 'Operasyonel otomasyon sadece teknolojiyle değil, sonuçla ilgilidir.',
             outcomeLabel: 'Operasyonel Sonuç',
             benefits: [
-// Broadway
-               {
+                // Broadway
+                {
                     title: 'Daha az dağınık takip',
                     description: 'Merkezi giriş sistemi, hiçbir şeyin hafızaya bırakılmamasını veya bireysel kutularda kaybolmamasını sağlar.',
                 },
@@ -588,8 +588,8 @@ export const centerHomeBilingualContent: Record<CenterLocale, CenterHomeContent>
             expectedOutcomeLabel: 'Beklenen Sonuç',
             customLayoutsNote: 'Benzersiz operasyonel iş akışları için özel tasarımlar mevcuttur',
             useCases: [
-// Broadway
-               {
+                // Broadway
+                {
                     context: 'Klinik Talep Yönetimi',
                     problem: 'WhatsApp ve formlardan gelen dağınık taleplerin tutarsız takibe yol açması.',
                     logic: 'Randevu aşamasından önce görünürlüğü artırmak için temiz bir giriş ve yönlendirme katmanı.',
