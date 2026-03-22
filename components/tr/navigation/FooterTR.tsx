@@ -130,7 +130,7 @@ export function FooterTR({ className }: FooterTRProps) {
                                 Türkiye Geneli Operasyon Analizi
                             </span>
                         </div>
-                        <BrandingSignature />
+                        <BrandingSignature href="https://auto.wecahan.com" />
                     </div>
                 </div>
             </ContentContainer>

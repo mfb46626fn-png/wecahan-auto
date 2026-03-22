@@ -119,7 +119,7 @@ export function FooterGlobal({ className }: FooterGlobalProps) {
                                 Global Operational Analysis
                             </span>
                         </div>
-                        <BrandingSignature />
+                        <BrandingSignature href="https://auto.wecahan.com" />
                     </div>
                 </div>
             </ContentContainer>
