@@ -232,7 +232,7 @@ export const trAccountingContent: TrAccountingContent = {
         description: 'Ofisinizin ihtiyacına göre kurgulanabilen, birbiriyle uyumlu operasyonel bloklar.',
         items: [
             {
-                title: 'Document Request & Collection',
+                title: 'Evrak Talebi ve Toplama',
                 description: 'Evrak toplama ve ilk tasnif süreci.',
                 points: [
                     'Dönemsel otomatik evrak talepleri',
@@ -242,7 +242,7 @@ export const trAccountingContent: TrAccountingContent = {
                 ],
             },
             {
-                title: 'Reminder & Follow-Up Flows',
+                title: 'Hatırlatma ve Takip Akışları',
                 description: 'Müşteri iletişiminde süreklilik ve takip.',
                 points: [
                     'Beyan ve ödeme hatırlatmaları',
@@ -252,7 +252,7 @@ export const trAccountingContent: TrAccountingContent = {
                 ],
             },
             {
-                title: 'Internal Task Visibility',
+                title: 'Ekip İçi Görev Görünürlüğü',
                 description: 'Ekip içi iş akışı kontrolü.',
                 points: [
                     'Müşteri bazlı aşama takibi',
@@ -262,7 +262,7 @@ export const trAccountingContent: TrAccountingContent = {
                 ],
             },
             {
-                title: 'Process Analytics & View',
+                title: 'Süreç Analitiği ve Görünüm',
                 description: 'Yönetici seviyesi operasyonel görünüm.',
                 points: [
                     'Ofis genel süreç sağlığı monitörü',
@@ -387,7 +387,7 @@ export const trAccountingContent: TrAccountingContent = {
         description: 'Sistemin ofisinizde günlük olarak nasıl bir düzen yarattığını simüle edin.',
         items: [
             {
-                title: 'Recurring Document Request Flow',
+                title: 'Düzenli Evrak Talep Akışı',
                 description: 'Her ayın başında müşterilerden evrak talebiyle başlayan klasik süreç.',
                 steps: [
                     'Müşteriye otomatik evrak listesi ve talep gider.',
@@ -397,7 +397,7 @@ export const trAccountingContent: TrAccountingContent = {
                 ],
             },
             {
-                title: 'Client Follow-Up Visibility Flow',
+                title: 'Müşteri Takip Görünürlük Akışı',
                 description: 'Müşteri bazlı bekleyen işlerin ve aşamaların takip edildiği iç akış.',
                 steps: [
                     'İşin türüne göre (KDV, Muhtasar vb.) görev açılır.',
