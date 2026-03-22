@@ -178,12 +178,13 @@ export function CenterNavbar({ className }: CenterNavbarProps) {
                             >EN</button>
                         </div>
 
-                        <PrimaryButton 
-                            className="hidden lg:flex !px-5 !py-2 !text-xs font-bold uppercase tracking-wider"
-                            onClick={() => window.location.href = '/contact'}
-                        >
-                            {t.cta}
-                        </PrimaryButton>
+                        <a href="/contact" className="hidden lg:block">
+                            <PrimaryButton 
+                                className="!px-5 !py-2 !text-xs font-bold uppercase tracking-wider"
+                            >
+                                {t.cta}
+                            </PrimaryButton>
+                        </a>
 
                         {/* Mobile Toggle */}
                         <button 
