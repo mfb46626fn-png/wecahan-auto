@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '../../shared/ui/Logo';
@@ -16,8 +17,10 @@ type GlobalNavbarProps = {
 export function GlobalNavbar({ className }: GlobalNavbarProps) {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
     const [isScrolled, setIsScrolled] = React.useState(false);
+    const [mounted, setMounted] = React.useState(false);
 
     React.useEffect(() => {
+        setMounted(true);
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
@@ -129,83 +132,86 @@ export function GlobalNavbar({ className }: GlobalNavbarProps) {
                 </ContentContainer>
             </header>
 
-            {/* Mobile Sidebar */}
-            <AnimatePresence>
-                {isMenuOpen && (
-                    <motion.div 
-                        className="fixed inset-0 bg-white z-[60] flex flex-col h-[100dvh] md:hidden"
-                        initial={{ x: "100%" }}
-                        animate={{ x: 0 }}
-                        exit={{ x: "100%" }}
-                        transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                    >
-                        {/* Sidebar Header */}
-                        <div className="flex h-20 items-center justify-between px-6 border-b border-neutral-50">
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2, duration: 0.4 }}
-                            >
-                                <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                                    <Logo variant="navbar" />
-                                </Link>
-                            </motion.div>
-                            <button 
-                                className="p-2.5 text-neutral-400 hover:text-neutral-900 transition-colors bg-neutral-50 rounded-xl border border-neutral-100"
-                                onClick={() => setIsMenuOpen(false)}
-                                aria-label="Close menu"
-                            >
-                                <X size={22} />
-                            </button>
-                        </div>
-
-                        {/* Sidebar Body - Scrollable */}
-                        <div className="flex-1 overflow-y-auto px-6 py-12 flex flex-col">
-                            <div className="flex flex-col gap-4">
-                                {navLinks.map((link, idx) => (
-                                    <motion.div
-                                        key={idx}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.1 + (idx * 0.1) }}
-                                    >
-                                        <Link 
-                                            href={link.href}
-                                            onClick={() => setIsMenuOpen(false)}
-                                            className="group flex items-center justify-between p-5 rounded-2xl bg-neutral-50/50 border border-neutral-100/50 hover:bg-neutral-50 hover:border-neutral-200 transition-all duration-300"
-                                        >
-                                            <span className="text-lg font-bold text-neutral-900 tracking-tight">{link.label}</span>
-                                            <div className="h-10 w-10 rounded-full bg-white border border-neutral-100 flex items-center justify-center shadow-sm group-hover:bg-neutral-900 group-hover:text-white transition-all duration-300">
-                                                <ArrowRight size={18} />
-                                            </div>
-                                        </Link>
-                                    </motion.div>
-                                ))}
-                            </div>
-
-                            {/* Sidebar Footer - Sticky at bottom */}
-                            <div className="mt-auto pb-10 space-y-4">
+            {/* Mobile Sidebar - Powered by Portal */}
+            {mounted && createPortal(
+                <AnimatePresence>
+                    {isMenuOpen && (
+                        <motion.div 
+                            className="fixed inset-0 bg-white z-[999] flex flex-col h-[100dvh] md:hidden"
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "100%" }}
+                            transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                        >
+                            {/* Sidebar Header */}
+                            <div className="flex h-20 items-center justify-between px-6 border-b border-neutral-50">
                                 <motion.div
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: 0.5 }}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.2, duration: 0.4 }}
                                 >
-                                    <Link href={ctaConfig.href} onClick={() => setIsMenuOpen(false)} className="block w-full">
-                                        <PrimaryButton 
-                                            className="w-full !py-5 !text-base font-bold uppercase tracking-widest shadow-xl shadow-black/5"
-                                        >
-                                            {ctaConfig.label}
-                                        </PrimaryButton>
+                                    <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                                        <Logo variant="navbar" />
                                     </Link>
                                 </motion.div>
-                                <p className="text-center text-[10px] font-black text-neutral-400 uppercase tracking-[0.3em]">
-                                    Operational Automation Systems
-                                </p>
+                                <button 
+                                    className="p-2.5 text-neutral-400 hover:text-neutral-900 transition-colors bg-neutral-50 rounded-xl border border-neutral-100"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    aria-label="Close menu"
+                                >
+                                    <X size={22} />
+                                </button>
                             </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+
+                            {/* Sidebar Body - Scrollable */}
+                            <div className="flex-1 overflow-y-auto px-6 py-12 flex flex-col">
+                                <div className="flex flex-col gap-4">
+                                    {navLinks.map((link, idx) => (
+                                        <motion.div
+                                            key={idx}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: 0.1 + (idx * 0.1) }}
+                                        >
+                                            <Link 
+                                                href={link.href}
+                                                onClick={() => setIsMenuOpen(false)}
+                                                className="group flex items-center justify-between p-5 rounded-2xl bg-neutral-50/50 border border-neutral-100/50 hover:bg-neutral-50 hover:border-neutral-200 transition-all duration-300"
+                                            >
+                                                <span className="text-lg font-bold text-neutral-900 tracking-tight">{link.label}</span>
+                                                <div className="h-10 w-10 rounded-full bg-white border border-neutral-100 flex items-center justify-center shadow-sm group-hover:bg-neutral-900 group-hover:text-white transition-all duration-300">
+                                                    <ArrowRight size={18} />
+                                                </div>
+                                            </Link>
+                                        </motion.div>
+                                    ))}
+                                </div>
+
+                                {/* Sidebar Footer - Sticky at bottom */}
+                                <div className="mt-auto pb-10 space-y-4">
+                                    <motion.div
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{ delay: 0.5 }}
+                                    >
+                                        <Link href={ctaConfig.href} onClick={() => setIsMenuOpen(false)} className="block w-full">
+                                            <PrimaryButton 
+                                                className="w-full !py-5 !text-base font-bold uppercase tracking-widest shadow-xl shadow-black/5"
+                                            >
+                                                {ctaConfig.label}
+                                            </PrimaryButton>
+                                        </Link>
+                                    </motion.div>
+                                    <p className="text-center text-[10px] font-black text-neutral-400 uppercase tracking-[0.3em]">
+                                        Operational Automation Systems
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </>
     );
 }

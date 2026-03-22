@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from 'react';
+import { useState, useRef } from 'react';
 import { SectionWrapper } from '../../../shared/layout/SectionWrapper';
 import { ContentContainer } from '../../../shared/layout/ContentContainer';
 import { SectionHeader } from '../../../shared/layout/SectionHeader';
@@ -11,7 +12,14 @@ import { BodyText } from '../../../shared/typography/BodyText';
 import { CardBase } from '../../../shared/ui/CardBase';
 import { PrimaryButton } from '../../../shared/ui/PrimaryButton';
 import { SecondaryButton } from '../../../shared/ui/SecondaryButton';
+import { CheckboxField } from "../../../shared/forms/CheckboxField";
+import { FormField } from "../../../shared/forms/FormField";
+import { SelectInput } from "../../../shared/forms/SelectInput";
+import { TextArea } from "../../../shared/forms/TextArea";
+import { TextInput } from "../../../shared/forms/TextInput";
 import { trAccountingContent } from '../../../../content/tr/accounting';
+import { trInquiryOptions } from "../../../../lib/brief/inquiry-options";
+import { trBriefPlaceholders } from "../../../../lib/brief/placeholders";
 
 // --- Helpers ---
 type CtaConfig = string | { label: string; href: string };
@@ -31,8 +39,8 @@ const resolveCta = (cta: CtaConfig, defaultHref: string) => {
 export function TRAccountingHeroBlock() {
     const { hero, flagshipOfficePackage } = trAccountingContent;
 
-    const primaryCta = resolveCta(hero.primaryCta, '#brief-form');
-    const secondaryCta = resolveCta(hero.secondaryCta, '/fiyatlandirma');
+    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905000000000');
+    const secondaryCta = resolveCta(hero.secondaryCta, '#brief-form');
 
     return (
         <SectionWrapper className="overflow-hidden bg-neutral-50/70 border-b border-neutral-100">
@@ -54,8 +62,8 @@ export function TRAccountingHeroBlock() {
                         </SectionDescription>
                         
                         <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                            <a href={primaryCta.href} className="w-full sm:w-auto">
-                                <PrimaryButton fullWidth className="!px-10 !py-4 text-base font-bold shadow-lg shadow-black/5 hover:shadow-black/10 transition-all">
+                            <a href={primaryCta.href} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                                <PrimaryButton fullWidth className="!px-10 !py-4 text-base font-bold shadow-lg shadow-black/5 hover:shadow-black/10 transition-all !bg-[#25D366] hover:!bg-[#20ba59] border-none text-white">
                                     {primaryCta.label}
                                 </PrimaryButton>
                             </a>
@@ -308,16 +316,11 @@ export function TRAccountingFlagshipOfficePackageBlock() {
                                     ))}
                                 </ul>
 
-                                <div className="mt-auto space-y-4">
+                                <div className="mt-auto">
                                     <a href={primaryCta.href} className="block">
                                         <PrimaryButton fullWidth className="!py-5 text-base font-bold shadow-lg shadow-black/5">
                                             {primaryCta.label}
                                         </PrimaryButton>
-                                    </a>
-                                    <a href={secondaryCta.href} className="block text-center">
-                                        <SecondaryButton fullWidth className="!py-5 text-base font-bold bg-neutral-50 border-neutral-100">
-                                            {secondaryCta.label}
-                                        </SecondaryButton>
                                     </a>
                                 </div>
                             </div>
@@ -1015,89 +1018,264 @@ export function TRAccountingFitCheckBlock() {
 /**
  * 12. Contact CTA Block
  */
+/**
+ * 12. Contact CTA Block (Brief Form)
+ */
+type FormValues = {
+    fullName: string;
+    workEmail: string;
+    company: string;
+    inquiryType: string;
+    message: string;
+    consent: boolean;
+};
+
+const INITIAL_VALUES: FormValues = {
+    fullName: "",
+    workEmail: "",
+    company: "",
+    inquiryType: "",
+    message: "",
+    consent: false,
+};
+
 export function TRAccountingContactCtaBlock() {
     const { contactCta } = trAccountingContent;
+    const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState("");
+    const [submitSuccess, setSubmitSuccess] = useState("");
+    const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormValues | "siteFamily", string>>>({});
 
-    const resolveCtaLabel = (cta: typeof contactCta.primaryCta) => {
-        return typeof cta === 'string' ? cta : cta.label;
+    const fullNameRef = useRef<HTMLInputElement>(null);
+    const workEmailRef = useRef<HTMLInputElement>(null);
+    const companyRef = useRef<HTMLInputElement>(null);
+    const inquiryTypeRef = useRef<HTMLSelectElement>(null);
+    const messageRef = useRef<HTMLTextAreaElement>(null);
+    const consentRef = useRef<HTMLInputElement>(null);
+
+    const fieldRefs: Record<string, React.RefObject<any>> = {
+        fullName: fullNameRef,
+        workEmail: workEmailRef,
+        company: companyRef,
+        inquiryType: inquiryTypeRef,
+        message: messageRef,
+        consent: consentRef,
     };
 
-    const resolveHref = (cta: typeof contactCta.primaryCta, fallback: string) => {
-        return typeof cta === 'string' ? fallback : cta.href;
-    };
+    function updateField<K extends keyof FormValues>(key: K, value: FormValues[K]) {
+        setValues((current) => ({ ...current, [key]: value }));
+        if (fieldErrors[key]) {
+            setFieldErrors((current) => {
+                const newErrors = { ...current };
+                delete newErrors[key];
+                return newErrors;
+            });
+        }
+    }
+
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setIsSubmitting(true);
+        setSubmitError("");
+        setSubmitSuccess("");
+        setFieldErrors({});
+
+        if (!values.consent) {
+            setSubmitError("Devam etmeden önce onay vermelisiniz.");
+            setIsSubmitting(false);
+            consentRef.current?.focus();
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/brief", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    siteFamily: "tr",
+                    ...values
+                }),
+            });
+
+            const result = (await response.json()) as any;
+
+            if (!response.ok || !result.ok) {
+                if (result.fieldErrors) setFieldErrors(result.fieldErrors);
+                setSubmitError(result.errors?.[0] || result.message || "Bir hata oluştu.");
+                const firstInvalidKey = Object.keys(fieldRefs).find(key => (result.fieldErrors || {})[key]);
+                if (firstInvalidKey) fieldRefs[firstInvalidKey].current?.focus();
+                return;
+            }
+
+            setSubmitSuccess("Talebiniz başarıyla gönderildi. Sizinle en kısa sürede iletişime geçeceğiz.");
+            setValues(INITIAL_VALUES);
+        } catch {
+            setSubmitError("Bir şeyler ters gitti.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
+
+    const primaryCtaLabel = typeof contactCta.primaryCta === 'string' ? contactCta.primaryCta : contactCta.primaryCta.label;
+    const primaryCtaHref = typeof contactCta.primaryCta === 'string' ? 'https://wa.me/905000000000' : contactCta.primaryCta.href;
+    const submitLabel = typeof contactCta.secondaryCta === 'string' ? contactCta.secondaryCta : contactCta.secondaryCta.label;
 
     return (
-        <SectionWrapper className="bg-white border-t border-neutral-100">
-            <ContentContainer className="py-24 md:py-32">
-                <div className="max-w-4xl mx-auto">
-                    <CardBase 
-                        size="lg" 
-                        className="bg-neutral-50/50 border-neutral-100 p-8 md:p-16 text-center rounded-[3rem] overflow-hidden relative"
-                    >
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-black/[0.02] rounded-full blur-3xl -translate-y-1/2" />
-                        
-                        <div className="relative z-10">
-                            <SectionHeader
-                                title={contactCta.title}
-                                description={contactCta.description}
-                                align="center"
-                                maxWidth="md"
-                                className="mb-12"
+        <div id="brief-form" className="scroll-mt-20">
+            <SectionWrapper className="bg-white border-t border-neutral-100">
+                <ContentContainer className="py-24 md:py-32">
+                    <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-start max-w-6xl mx-auto">
+                        <div className="flex flex-col">
+                            <SectionHeader 
+                                title={contactCta.title} 
+                                description={contactCta.description} 
+                                align="left" 
+                                className="mb-10 text-neutral-900" 
                             />
+                            
+                            <div className="space-y-6 mb-12">
+                                {[
+                                    "Ofis operasyonunuza göre özel analiz yapıyoruz.",
+                                    "Evrak ve müşteri takip darboğazlarını hedefliyoruz.",
+                                    "Ekip yapınıza en uygun otomasyon seviyesini belirliyoruz."
+                                ].map((point, index) => (
+                                    <div key={index} className="flex items-start gap-4">
+                                        <div className="flex-shrink-0 w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center text-black shadow-sm">
+                                            <span className="text-xs font-bold">{index + 1}</span>
+                                        </div>
+                                        <BodyText className="text-sm font-semibold text-neutral-700 leading-relaxed italic">{point}</BodyText>
+                                    </div>
+                                ))}
+                            </div>
 
-                            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-                                <a 
-                                    href={resolveHref(contactCta.primaryCta, '/fiyatlandirma#brief-form')} 
-                                    className="w-full sm:w-auto"
-                                >
-                                    <PrimaryButton className="w-full sm:w-auto !px-12 !py-4 shadow-xl shadow-black/10">
-                                        {resolveCtaLabel(contactCta.primaryCta)}
+                            <div className="pt-8 border-t border-neutral-100/60">
+                                <p className="text-sm font-bold text-neutral-900 mb-6">Hızlı temas mı istiyorsunuz?</p>
+                                <a href={primaryCtaHref} target="_blank" rel="noopener noreferrer">
+                                    <PrimaryButton className="!bg-[#25D366] hover:!bg-[#20ba59] border-none text-white !px-10 shadow-lg shadow-green-100 transition-all">
+                                        {primaryCtaLabel}
                                     </PrimaryButton>
                                 </a>
-                                <a 
-                                    href={resolveHref(contactCta.secondaryCta, 'https://wa.me/')} 
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full sm:w-auto"
+                                
+                                <div className="mt-10 flex flex-wrap items-center gap-6 opacity-40 grayscale pointer-events-none">
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Analyze</span>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Automate</span>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Maintain</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form 
+                            onSubmit={handleSubmit} 
+                            className="space-y-6 rounded-[2.5rem] border border-neutral-100 bg-neutral-50/30 p-8 md:p-12 shadow-sm relative overflow-hidden group hover:border-neutral-200 transition-all duration-500"
+                        >
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-black/[0.01] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                            
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <FormField label="Ad Soyad" error={fieldErrors.fullName} htmlFor="fullName">
+                                    <TextInput 
+                                        ref={fullNameRef} 
+                                        id="fullName" 
+                                        value={values.fullName} 
+                                        onChange={(e) => updateField("fullName", e.target.value)} 
+                                        placeholder={trBriefPlaceholders.fullName}
+                                        className="bg-white/80 border-neutral-200 focus:border-neutral-900"
+                                    />
+                                </FormField>
+                                <FormField label="E-posta" error={fieldErrors.workEmail} htmlFor="workEmail">
+                                    <TextInput 
+                                        ref={workEmailRef} 
+                                        id="workEmail" 
+                                        type="email" 
+                                        value={values.workEmail} 
+                                        onChange={(e) => updateField("workEmail", e.target.value)} 
+                                        placeholder={trBriefPlaceholders.workEmail}
+                                        className="bg-white/80 border-neutral-200 focus:border-neutral-900"
+                                    />
+                                </FormField>
+                                <FormField label="Ofis / Şirket Adı" error={fieldErrors.company} htmlFor="company">
+                                    <TextInput 
+                                        ref={companyRef} 
+                                        id="company" 
+                                        value={values.company} 
+                                        onChange={(e) => updateField("company", e.target.value)} 
+                                        placeholder={trBriefPlaceholders.company}
+                                        className="bg-white/80 border-neutral-200 focus:border-neutral-900"
+                                    />
+                                </FormField>
+                                <FormField label="İş Birliği Türü" error={fieldErrors.inquiryType} htmlFor="inquiryType">
+                                    <SelectInput 
+                                        ref={inquiryTypeRef} 
+                                        id="inquiryType" 
+                                        value={values.inquiryType} 
+                                        onChange={(e) => updateField("inquiryType", e.target.value)}
+                                        className="bg-white/80 border-neutral-200 focus:border-neutral-900"
+                                    >
+                                        <option value="">{trBriefPlaceholders.inquiryTypePlaceholder}</option>
+                                        {trInquiryOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                                    </SelectInput>
+                                </FormField>
+                            </div>
+                            
+                            <FormField label="Ofisinizdeki darboğazları kısaca anlatın" error={fieldErrors.message} htmlFor="message">
+                                <TextArea 
+                                    ref={messageRef} 
+                                    id="message" 
+                                    value={values.message} 
+                                    onChange={(e) => updateField("message", e.target.value)} 
+                                    placeholder={trBriefPlaceholders.message} 
+                                    rows={4}
+                                    className="bg-white/80 border-neutral-200 focus:border-neutral-900"
+                                />
+                            </FormField>
+                            
+                            <CheckboxField 
+                                ref={consentRef} 
+                                id="consent" 
+                                checked={values.consent} 
+                                onChange={(e) => updateField("consent", e.target.checked)} 
+                                label={trBriefPlaceholders.consentLabel} 
+                                error={fieldErrors.consent} 
+                            />
+                            
+                            <div className="space-y-4 pt-4">
+                                <PrimaryButton 
+                                    type="submit" 
+                                    disabled={isSubmitting} 
+                                    fullWidth
+                                    className="!py-4 text-base shadow-xl shadow-black/5"
                                 >
-                                    <SecondaryButton className="w-full sm:w-auto !px-12 !py-4 bg-white">
-                                        {resolveCtaLabel(contactCta.secondaryCta)}
-                                    </SecondaryButton>
-                                </a>
+                                    {isSubmitting ? "Gönderiliyor..." : submitLabel}
+                                </PrimaryButton>
+                                
+                                {contactCta.helperText && (
+                                    <BodyText className="text-[11px] font-bold text-neutral-400 text-center uppercase tracking-widest leading-loose">
+                                        {contactCta.helperText}
+                                    </BodyText>
+                                )}
+                                
+                                {submitError && (
+                                    <div className="p-3 rounded-xl bg-red-50 border border-red-100">
+                                        <p className="text-xs font-bold text-red-600 text-center">{submitError}</p>
+                                    </div>
+                                )}
+                                
+                                {submitSuccess && (
+                                    <div className="p-4 rounded-xl bg-green-50 border border-green-100 animate-in fade-in slide-in-from-bottom-2">
+                                        <p className="text-xs font-bold text-green-700 text-center">{submitSuccess}</p>
+                                    </div>
+                                )}
                             </div>
+                        </form>
+                    </div>
 
-                            {contactCta.helperText && (
-                                <BodyText className="text-xs font-semibold text-neutral-400 uppercase tracking-widest">
-                                    {contactCta.helperText}
-                                </BodyText>
-                            )}
-                        </div>
-
-                        <div className="mt-16 pt-8 border-t border-neutral-100/50">
-                            <div className="flex flex-wrap items-center justify-center gap-8 opacity-40 grayscale">
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-neutral-900">
-                                    Analyze
-                                </span>
-                                <div className="w-1 h-1 rounded-full bg-neutral-300" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-neutral-900">
-                                    Automate
-                                </span>
-                                <div className="w-1 h-1 rounded-full bg-neutral-300" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-neutral-900">
-                                    Maintain
-                                </span>
-                            </div>
-                        </div>
-                    </CardBase>
-                </div>
-                
-                <div className="mt-16 text-center">
-                    <p className="max-w-2xl mx-auto text-[10px] font-bold text-neutral-300 uppercase tracking-[0.2em] leading-loose">
-                        Verileriniz gizlilik prensiplerimiz çerçevesinde korunur. <br />
-                        İlk görüşme için teknik altyapı hazırlamanıza gerek yoktur.
-                    </p>
-                </div>
-            </ContentContainer>
-        </SectionWrapper>
+                    <div className="mt-20 text-center border-t border-neutral-50 pt-12">
+                        <p className="max-w-xl mx-auto text-[10px] font-black text-neutral-200 uppercase tracking-[0.4em] leading-loose">
+                            Verileriniz gizlilik prensiplerimiz çerçevesinde korunur.
+                        </p>
+                    </div>
+                </ContentContainer>
+            </SectionWrapper>
+        </div>
     );
 }

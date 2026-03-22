@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useState, useRef } from "react";
+import Link from 'next/link';
 import { SectionWrapper } from '../../../shared/layout/SectionWrapper';
 import { ContentContainer } from '../../../shared/layout/ContentContainer';
 import { SectionHeader } from '../../../shared/layout/SectionHeader';
@@ -25,6 +26,30 @@ type CtaConfig = string | { label: string; href: string };
 
 const resolveCtaLabel = (cta: CtaConfig) => {
     return typeof cta === 'string' ? cta : cta.label;
+};
+
+const resolveCtaHref = (cta: CtaConfig, fallback: string = '#') => {
+    return typeof cta === 'string' ? fallback : cta.href;
+};
+
+const CtaLink = ({ cta, fallback, children, className }: { cta?: CtaConfig; fallback?: string; children: React.ReactNode; className?: string }) => {
+    if (!cta) return null;
+    const href = resolveCtaHref(cta, fallback);
+    const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:');
+
+    if (isExternal) {
+        return (
+            <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+                {children}
+            </a>
+        );
+    }
+
+    return (
+        <Link href={href} className={className}>
+            {children}
+        </Link>
+    );
 };
 
 // --- Blocks ---
@@ -77,15 +102,19 @@ export function HeroBlockTR({ content, className }: HeroBlockTrProps) {
                 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                     {primaryCta && (
-                        <PrimaryButton className="w-full sm:w-auto min-w-[200px] !px-8 !py-3">
-                            {resolveCtaLabel(primaryCta)}
-                        </PrimaryButton>
+                        <CtaLink cta={primaryCta} fallback="#brief-form" className="w-full sm:w-auto">
+                            <PrimaryButton className="w-full sm:w-auto min-w-[200px] !px-8 !py-3">
+                                {resolveCtaLabel(primaryCta)}
+                            </PrimaryButton>
+                        </CtaLink>
                     )}
                     
                     {secondaryCta && (
-                        <SecondaryButton className="w-full sm:w-auto min-w-[200px] !px-8 !py-3">
-                            {resolveCtaLabel(secondaryCta)}
-                        </SecondaryButton>
+                        <CtaLink cta={secondaryCta} fallback="#workflow" className="w-full sm:w-auto">
+                            <SecondaryButton className="w-full sm:w-auto min-w-[200px] !px-8 !py-3">
+                                {resolveCtaLabel(secondaryCta)}
+                            </SecondaryButton>
+                        </CtaLink>
                     )}
                 </div>
 
@@ -122,7 +151,7 @@ export function TRServicesBlock({ content, className }: TRServicesBlockProps) {
     const { eyebrow, title, description, items } = content;
 
     return (
-        <SectionWrapper className={className}>
+        <SectionWrapper className={className} id="services">
             <ContentContainer className="py-8 md:py-12">
                 <SectionHeader
                     align="center"
@@ -176,7 +205,7 @@ export function TRWorkflowBlock({ content, className }: TRWorkflowBlockProps) {
     const { eyebrow, title, description, items } = content;
 
     return (
-        <SectionWrapper className={className}>
+        <SectionWrapper className={`${className} scroll-mt-20`} id="workflow">
             <ContentContainer className="py-12 md:py-16 bg-neutral-50 rounded-2xl md:rounded-3xl border border-neutral-200/60">
                 <SectionHeader
                     align="center"
@@ -332,7 +361,7 @@ export function TRBriefFormBlock({
                 const firstError =
                     result.errors?.[0] ||
                     result.message ||
-                    "Something went wrong while submitting the brief.";
+                    "Brief gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
 
                 setSubmitError(firstError);
 
@@ -345,19 +374,19 @@ export function TRBriefFormBlock({
             }
 
             setSubmitSuccess(
-                content.successMessage || "Your brief has been submitted successfully.",
+                content.successMessage || "Brief'iniz başarıyla gönderildi.",
             );
             setValues(INITIAL_VALUES);
             setFieldErrors({});
         } catch {
-            setSubmitError("Something went wrong while sending your brief.");
+            setSubmitError("Brief gönderilirken bir hata oluştu.");
         } finally {
             setIsSubmitting(false);
         }
     }
 
     return (
-        <SectionWrapper>
+        <SectionWrapper id="brief-form" className="scroll-mt-20">
             <ContentContainer>
                 <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                     <SectionHeader
@@ -373,7 +402,7 @@ export function TRBriefFormBlock({
                     >
                         <div className="grid gap-5 sm:grid-cols-2">
                             <FormField 
-                                label="Full name"
+                                label="Ad Soyad"
                                 error={fieldErrors.fullName}
                                 htmlFor="fullName"
                             >
@@ -392,7 +421,7 @@ export function TRBriefFormBlock({
                             </FormField>
 
                             <FormField 
-                                label="Work email"
+                                label="E-posta"
                                 error={fieldErrors.workEmail}
                                 htmlFor="workEmail"
                             >
@@ -412,7 +441,7 @@ export function TRBriefFormBlock({
                             </FormField>
 
                             <FormField 
-                                label="Company"
+                                label="Şirket / Kurum"
                                 error={fieldErrors.company}
                                 htmlFor="company"
                             >
@@ -431,7 +460,7 @@ export function TRBriefFormBlock({
                             </FormField>
 
                             <FormField 
-                                label="Project type"
+                                label="Proje Tipi"
                                 error={fieldErrors.inquiryType}
                                 htmlFor="inquiryType"
                             >
@@ -458,7 +487,7 @@ export function TRBriefFormBlock({
                         </div>
 
                         <FormField 
-                            label="Brief"
+                            label="Mesajınız / Brief"
                             error={fieldErrors.message}
                             htmlFor="message"
                         >
@@ -486,7 +515,7 @@ export function TRBriefFormBlock({
 
                         <div className="space-y-3">
                             <PrimaryButton type="submit" disabled={isSubmitting}>
-                                {isSubmitting ? "Sending..." : content.submitLabel}
+                                {isSubmitting ? "Gönderiliyor..." : content.submitLabel}
                             </PrimaryButton>
 
                             {content.helperText ? (
@@ -538,7 +567,7 @@ export function TRFinalCtaBlock({ content, className }: TRFinalCtaBlockProps) {
     const { title, description, primaryCta, secondaryCta, helperText } = content;
 
     return (
-        <SectionWrapper className={className}>
+        <SectionWrapper className={className} id="final-cta">
             <ContentContainer className="py-8 md:py-12">
                 <CardBase className="flex flex-col items-center text-center p-8 md:p-12 bg-neutral-100 border-neutral-200">
                     <SectionTitle
@@ -556,14 +585,18 @@ export function TRFinalCtaBlock({ content, className }: TRFinalCtaBlockProps) {
                     </SectionDescription>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-                        <PrimaryButton className="w-full sm:w-auto min-w-[200px]">
-                            {resolveCtaLabel(primaryCta)}
-                        </PrimaryButton>
+                        <CtaLink cta={primaryCta} fallback="#brief-form" className="w-full sm:w-auto">
+                            <PrimaryButton className="w-full sm:w-auto min-w-[200px]">
+                                {resolveCtaLabel(primaryCta)}
+                            </PrimaryButton>
+                        </CtaLink>
 
                         {secondaryCta && (
-                            <SecondaryButton className="w-full sm:w-auto min-w-[200px]">
-                                {resolveCtaLabel(secondaryCta)}
-                            </SecondaryButton>
+                            <CtaLink cta={secondaryCta} fallback="https://wa.me/" className="w-full sm:w-auto">
+                                <SecondaryButton className="w-full sm:w-auto min-w-[200px]">
+                                    {resolveCtaLabel(secondaryCta)}
+                                </SecondaryButton>
+                            </CtaLink>
                         )}
                     </div>
 

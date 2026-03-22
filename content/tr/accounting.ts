@@ -148,7 +148,7 @@ export const trAccountingContent: TrAccountingContent = {
         eyebrow: 'Ofis Operasyon Çözümleri',
         title: 'Muhasebe Ofislerinde Tekrar Eden Takip ve Evrak Süreçlerini Düzene Sokun',
         description: 'Müşteri evrak isteme, rutin hatırlatmalar ve ekip içi görev akışlarını kişisel takibe bağlı olmaktan çıkarın. Ofis operasyonunuzu daha görünür ve kontrollü bir yapıya taşıyın.',
-        primaryCta: 'Kısa Değerlendirme Al',
+        primaryCta: 'WhatsApp ile Konuş',
         secondaryCta: 'Sürecini Anlat',
         helperText: 'Düzen, takip ve görünürlük odaklı otomasyon yapıları.',
     },
@@ -440,8 +440,8 @@ export const trAccountingContent: TrAccountingContent = {
     contactCta: {
         title: 'Ofisinizdeki Takip Yükünü Birlikte Analiz Edelim',
         description: 'Önce mevcut evrak ve müşteri takip sürecinizi anlayalım, sonra size en uygun otomasyon seviyesini birlikte netleştirelim.',
-        primaryCta: 'Kısa Değerlendirme Al',
-        secondaryCta: 'WhatsApp ile Yaz',
-        helperText: 'Kısa bir süreç özeti, ilk değerlendirme için yeterlidir.',
+        primaryCta: 'WhatsApp ile Yaz',
+        secondaryCta: 'Sürecimi Gönder',
+        helperText: 'Ofis yapınızı ve darboğazlarınızı anlamak, doğru kurgu için ilk adımdır.',
     },
 };

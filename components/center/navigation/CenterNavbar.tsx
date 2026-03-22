@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { Logo } from '../../shared/ui/Logo';
 import { PrimaryButton } from '../../shared/ui/PrimaryButton';
@@ -35,8 +36,10 @@ export function CenterNavbar({ className }: CenterNavbarProps) {
     const [locale, setLocale] = React.useState<CenterLocale>('en');
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
     const [isScrolled, setIsScrolled] = React.useState(false);
+    const [mounted, setMounted] = React.useState(false);
 
     React.useEffect(() => {
+        setMounted(true);
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
@@ -205,95 +208,98 @@ export function CenterNavbar({ className }: CenterNavbarProps) {
                 </ContentContainer>
             </header>
 
-            {/* Mobile Sidebar */}
-            <AnimatePresence>
-                {isMenuOpen && (
-                    <motion.div 
-                        className="fixed inset-0 bg-white z-[60] flex flex-col h-[100dvh] md:hidden"
-                        initial={{ x: "100%" }}
-                        animate={{ x: 0 }}
-                        exit={{ x: "100%" }}
-                        transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                    >
-                        {/* Sidebar Header */}
-                        <div className="flex h-20 items-center justify-between px-6 border-b border-slate-50">
-                            <motion.a 
-                                href="/" 
-                                onClick={() => setIsMenuOpen(false)}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.2, duration: 0.4 }}
-                            >
-                                <Logo variant="navbar" />
-                            </motion.a>
-                            <button 
-                                className="p-2.5 text-slate-400 hover:text-slate-900 transition-colors bg-slate-50 rounded-xl border border-slate-100"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <X size={22} />
-                            </button>
-                        </div>
-
-                        {/* Sidebar Body */}
-                        <div className="flex-1 overflow-y-auto px-6 py-12 flex flex-col">
-                            <div className="flex flex-col gap-4">
-                                {navLinks.map((link, i) => (
-                                    <motion.a 
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={(e) => handleAnchorClick(e, link.href)}
-                                        className="group flex items-center justify-between p-5 rounded-2xl bg-slate-50/50 border border-slate-100/50 hover:bg-slate-50 hover:border-slate-200 transition-all duration-300"
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.1 + (i * 0.1) }}
-                                    >
-                                        <span className="text-lg font-bold text-slate-900 tracking-tight">{link.label}</span>
-                                        <div className="h-10 w-10 rounded-full bg-white border border-slate-100 flex items-center justify-center shadow-sm group-hover:bg-slate-900 group-hover:text-white transition-all duration-300">
-                                            <ArrowRight size={18} />
-                                        </div>
-                                    </motion.a>
-                                ))}
+            {/* Mobile Sidebar - Powered by Portal */}
+            {mounted && createPortal(
+                <AnimatePresence>
+                    {isMenuOpen && (
+                        <motion.div 
+                            className="fixed inset-0 bg-white z-[999] flex flex-col h-[100dvh] md:hidden"
+                            initial={{ x: "100%" }}
+                            animate={{ x: 0 }}
+                            exit={{ x: "100%" }}
+                            transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                        >
+                            {/* Sidebar Header */}
+                            <div className="flex h-20 items-center justify-between px-6 border-b border-slate-50">
+                                <motion.a 
+                                    href="/" 
+                                    onClick={() => setIsMenuOpen(false)}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.2, duration: 0.4 }}
+                                >
+                                    <Logo variant="navbar" />
+                                </motion.a>
+                                <button 
+                                    className="p-2.5 text-slate-400 hover:text-slate-900 transition-colors bg-slate-50 rounded-xl border border-slate-100"
+                                    onClick={() => setIsMenuOpen(false)}
+                                >
+                                    <X size={22} />
+                                </button>
                             </div>
 
-                            <div className="mt-auto pb-10 space-y-8">
-                                {/* Language Switch Mobile */}
-                                <div className="flex items-center gap-4 px-2">
-                                    <button 
-                                        onClick={() => handleLanguageSwitch('tr')}
-                                        className={mergeClasses(
-                                            "text-sm tracking-widest transition-colors font-black",
-                                            locale === 'tr' ? "text-slate-900 underline underline-offset-8 decoration-2" : "text-slate-300"
-                                        )}
-                                    >TÜRKÇE</button>
-                                    <span className="text-slate-100">|</span>
-                                    <button 
-                                        onClick={() => handleLanguageSwitch('en')}
-                                        className={mergeClasses(
-                                            "text-sm tracking-widest transition-colors font-black",
-                                            locale === 'en' ? "text-slate-900 underline underline-offset-8 decoration-2" : "text-slate-300"
-                                        )}
-                                    >ENGLISH</button>
+                            {/* Sidebar Body */}
+                            <div className="flex-1 overflow-y-auto px-6 py-12 flex flex-col">
+                                <div className="flex flex-col gap-4">
+                                    {navLinks.map((link, i) => (
+                                        <motion.a 
+                                            key={link.href}
+                                            href={link.href}
+                                            onClick={(e) => handleAnchorClick(e, link.href)}
+                                            className="group flex items-center justify-between p-5 rounded-2xl bg-slate-50/50 border border-slate-100/50 hover:bg-slate-50 hover:border-slate-200 transition-all duration-300"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: 0.1 + (i * 0.1) }}
+                                        >
+                                            <span className="text-lg font-bold text-slate-900 tracking-tight">{link.label}</span>
+                                            <div className="h-10 w-10 rounded-full bg-white border border-slate-100 flex items-center justify-center shadow-sm group-hover:bg-slate-900 group-hover:text-white transition-all duration-300">
+                                                <ArrowRight size={18} />
+                                            </div>
+                                        </motion.a>
+                                    ))}
                                 </div>
 
-                                <div className="space-y-4">
-                                    <PrimaryButton 
-                                        className="w-full !py-5 !text-base font-bold uppercase tracking-widest shadow-xl shadow-black/5"
-                                        onClick={() => {
-                                            setIsMenuOpen(false);
-                                            window.location.href = '/contact';
-                                        }}
-                                    >
-                                        {t.cta}
-                                    </PrimaryButton>
-                                    <p className="text-center text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
-                                        {t.operationalSystems}
-                                    </p>
+                                <div className="mt-auto pb-10 space-y-8">
+                                    {/* Language Switch Mobile */}
+                                    <div className="flex items-center gap-4 px-2">
+                                        <button 
+                                            onClick={() => handleLanguageSwitch('tr')}
+                                            className={mergeClasses(
+                                                "text-sm tracking-widest transition-colors font-black",
+                                                locale === 'tr' ? "text-slate-900 underline underline-offset-8 decoration-2" : "text-slate-300"
+                                            )}
+                                        >TÜRKÇE</button>
+                                        <span className="text-slate-100">|</span>
+                                        <button 
+                                            onClick={() => handleLanguageSwitch('en')}
+                                            className={mergeClasses(
+                                                "text-sm tracking-widest transition-colors font-black",
+                                                locale === 'en' ? "text-slate-900 underline underline-offset-8 decoration-2" : "text-slate-300"
+                                            )}
+                                        >ENGLISH</button>
+                                    </div>
+
+                                    <div className="space-y-4">
+                                        <PrimaryButton 
+                                            className="w-full !py-5 !text-base font-bold uppercase tracking-widest shadow-xl shadow-black/5"
+                                            onClick={() => {
+                                                setIsMenuOpen(false);
+                                                window.location.href = '/contact';
+                                            }}
+                                        >
+                                            {t.cta}
+                                        </PrimaryButton>
+                                        <p className="text-center text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+                                            {t.operationalSystems}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </>
     );
 }

@@ -21,9 +21,9 @@ export function SiteShell({
     return (
         <div className={mergeClasses('flex min-h-screen flex-col bg-slate-50', className)}>
             {header && (
-                <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100">
+                <div className="z-50 w-full">
                     {header}
-                </header>
+                </div>
             )}
             
             <main className={mergeClasses('flex-1', mainClassName)}>

@@ -76,8 +76,8 @@ export const trHomeContent: TrHomeContent = {
         eyebrow: 'Türkiye Operasyon Çözümleri',
         title: 'İşletmenizi Karmaşadan Kurtarın, Otonom Sisteme Geçin',
         description: 'Manuel takip edilen işleri, kağıt üzerindeki süreçleri ve ekip içindeki kopuklukları sona erdiriyoruz. Verimliliği artıran dijital altyapınızı kuruyoruz.',
-        primaryCta: 'Ücretsiz Analiz Al',
-        secondaryCta: 'Süreçlerimiz',
+        primaryCta: { label: 'Ücretsiz Analiz Al', href: '#brief-form' },
+        secondaryCta: { label: 'Süreçlerimiz', href: '#workflow' },
         trustText: 'Klinik, ofis ve operasyon ekipleri için.',
     },
     services: {
@@ -136,8 +136,8 @@ export const trHomeContent: TrHomeContent = {
     finalCta: {
         title: 'Operasyonunuzu Bir Sonraki Seviyeye Taşıyın',
         description: 'Daha az kaos, daha çok verim. WeCaHan Auto ile sistemli büyüyün.',
-        primaryCta: 'Hemen Başlayın',
-        secondaryCta: 'WhatsApp Hattı',
+        primaryCta: { label: 'Hemen Başlayın', href: '#brief-form' },
+        secondaryCta: { label: 'WhatsApp Hattı', href: 'https://wa.me/905000000000' },
         helperText: 'Türkiye geneli profesyonel destek.',
     },
 };

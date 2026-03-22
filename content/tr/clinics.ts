@@ -224,7 +224,7 @@ export const trClinicsContent: TrClinicsContent = {
         description: 'İhtiyaca göre özelleşebilen, birbiriyle entegre çalışan operasyonel modüller.',
         items: [
             {
-                title: 'Lead Intake & Qualification',
+                title: 'Dijital Karşılama ve Kalifikasyon',
                 description: 'Taleplerin toplanması ve ön değerlendirme süreci.',
                 points: [
                     'Form ve kanal entegrasyonları',
@@ -234,7 +234,7 @@ export const trClinicsContent: TrClinicsContent = {
                 ],
             },
             {
-                title: 'Appointment & Reminders',
+                title: 'Randevu ve Otomatik Hatırlatma',
                 description: 'Randevu sadakati ve no-show yönetimi.',
                 points: [
                     'Çok kanallı teyit mesajları',
@@ -244,7 +244,7 @@ export const trClinicsContent: TrClinicsContent = {
                 ],
             },
             {
-                title: 'Follow-Up & Engagement',
+                title: 'Takip ve Hasta Bağlılığı',
                 description: 'Görüşme sonrası sıcaklığın korunması.',
                 points: [
                     'Cevap vermeyen adaylar için takip akışı',
@@ -254,7 +254,7 @@ export const trClinicsContent: TrClinicsContent = {
                 ],
             },
             {
-                title: 'Internal Visibility',
+                title: 'Operasyonel Görünürlük ve Kontrol',
                 description: 'Ekipler için operasyonel kontrol paneli.',
                 points: [
                     'Eş zamanlı ekip bildirimleri',
@@ -348,7 +348,7 @@ export const trClinicsContent: TrClinicsContent = {
             'Çağrı merkezi (call center) hizmeti',
             'Doktorluk veya medikal karar süreçleri',
             'Dijital reklam yönetimi ve medya satın alma',
-            'Sınırsız yeni modül veya kapsam dışı geliştirme',
+            'Sınırsız yeni modül veya kapsam dışı geliştirmeler bakım planına dahil değildir.',
         ],
     },
     exampleWorkflows: {
@@ -356,7 +356,7 @@ export const trClinicsContent: TrClinicsContent = {
         description: 'Kliniğinizde her gün gerçekleşen senaryoların nasıl otonom hale geldiğini görün.',
         items: [
             {
-                title: 'Klinik Lead Intake Flow',
+                title: 'Hasta Karşılama Akışı',
                 description: 'Yeni bir hasta adayı formu doldurduğunda veya WhatsApp üzerinden ulaştığında başlayan akış.',
                 steps: [
                     'Adayın temel bilgileri otomatik toplanır.',
@@ -366,7 +366,7 @@ export const trClinicsContent: TrClinicsContent = {
                 ],
             },
             {
-                title: 'Appointment Confirmation Flow',
+                title: 'Randevu Teyit ve Hatırlatma Akışı',
                 description: 'Randevu oluşturulduğu andan muayene vaktine kadar süren teyit ve hatırlatma akışı.',
                 steps: [
                     'Randevu onay mesajı eş zamanlı gönderilir.',

@@ -39,8 +39,8 @@ const resolveCta = (cta: CtaConfig, defaultHref: string) => {
 export function TRClinicsHeroBlock() {
     const { hero, flagshipPackage } = trClinicsContent;
 
-    const primaryCta = resolveCta(hero.primaryCta, '#brief-form');
-    const secondaryCta = resolveCta(hero.secondaryCta, '#paketler');
+    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905000000000');
+    const secondaryCta = resolveCta(hero.secondaryCta, '#brief-form');
 
     return (
         <SectionWrapper className="overflow-hidden bg-neutral-50/50">
@@ -225,7 +225,7 @@ export function TRClinicsFlagshipPackageBlock() {
     const { flagshipPackage } = trClinicsContent;
 
     const primaryCta = resolveCta(flagshipPackage.primaryCta, '#brief-form');
-    const secondaryCta = resolveCta(flagshipPackage.secondaryCta, '#iletisim');
+    const secondaryCta = resolveCta(flagshipPackage.secondaryCta, 'https://wa.me/905000000000');
 
     return (
         <SectionWrapper className="bg-white">
@@ -954,7 +954,7 @@ export function TRClinicsContactCtaBlock() {
                                 <FormField label="Ad Soyad" error={fieldErrors.fullName} htmlFor="fullName">
                                     <TextInput ref={fullNameRef} id="fullName" value={values.fullName} onChange={(e) => updateField("fullName", e.target.value)} placeholder={trBriefPlaceholders.fullName} />
                                 </FormField>
-                                <FormField label="İş E-postası" error={fieldErrors.workEmail} htmlFor="workEmail">
+                                <FormField label="E-posta" error={fieldErrors.workEmail} htmlFor="workEmail">
                                     <TextInput ref={workEmailRef} id="workEmail" type="email" value={values.workEmail} onChange={(e) => updateField("workEmail", e.target.value)} placeholder={trBriefPlaceholders.workEmail} />
                                 </FormField>
                                 <FormField label="Klinik / Şirket Adı" error={fieldErrors.company} htmlFor="company">
