@@ -98,8 +98,8 @@ export const trScenariosContent: TrScenariosContent = {
         eyebrow: 'PRATİK UYGULAMALAR',
         title: 'Otomasyonu Soyutluktan Çıkarıp Somut Akışlara Dönüştürüyoruz',
         description: 'Bu sayfada, klinikler ve ofisler için kurguladığımız örnek iş akış senaryolarını görebilir; kendi süreciniz için nasıl bir düzen kurulabileceğine dair fikir edinebilirsiniz.',
-        primaryCta: 'Benzer Sürecimi Anlat',
-        secondaryCta: 'Çözüm Modellerini Gör',
+        primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
+        secondaryCta: { label: 'Çözüm Modellerini Gör', href: '/iletisim' },
         helperText: 'Gerçek referans uydurmak yerine, nasıl düşündüğümüzü gösteriyoruz.',
     },
     whyScenariosMatter: {
@@ -156,7 +156,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Sekreter yükü artmış yapılar',
                     'Lead kaçışı yaşayan ekipler',
                 ],
-                primaryCta: 'Benzer Sürecimi Anlat',
+                primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
             },
             {
                 id: 'clinic-appointment-confirmation',
@@ -177,7 +177,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'No-show problemi yaşayan yapılar',
                     'İletişim akışı dağınık ekipler',
                 ],
-                primaryCta: 'Klinik Çözümünü İncele',
+                primaryCta: { label: 'Klinik Çözümünü İncele', href: '/iletisim' },
             },
             {
                 id: 'clinic-follow-up',
@@ -197,7 +197,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Takipte zorlanan klinikler',
                     'Ekip içinde lead sahipliği net olmayan yapılar',
                 ],
-                primaryCta: 'Benzer Sürecimi Anlat',
+                primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
             },
             {
                 id: 'clinic-internal-visibility',
@@ -217,7 +217,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Birden fazla kişili ekipler',
                     'Takip ve sorumluluk görünürlüğü isteyen klinikler',
                 ],
-                primaryCta: 'Klinik Çözümünü Gör',
+                primaryCta: { label: 'Klinik Çözümünü Gör', href: '/iletisim' },
             },
 
             // --- ACCOUNTING SCENARIOS ---
@@ -239,7 +239,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Dönemsel evrak yükü olan ofisler',
                     'Tekrar eden takipte zorlanan ekipler',
                 ],
-                primaryCta: 'Benzer Sürecimi Anlat',
+                primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
             },
             {
                 id: 'accounting-client-reminder',
@@ -259,7 +259,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Tekrar eden iletişim yükü yüksek ofisler',
                     'Müşteri takibini kişisel çabayla yürüten yapılar',
                 ],
-                primaryCta: 'Ofis Çözümünü Gör',
+                primaryCta: { label: 'Ofis Çözümünü Gör', href: '/iletisim' },
             },
             {
                 id: 'accounting-task-visibility',
@@ -279,7 +279,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Birden fazla çalışanı olan ofisler',
                     'Görev takibinde görünürlük isteyen ekipler',
                 ],
-                primaryCta: 'Benzer Sürecimi Anlat',
+                primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
             },
             {
                 id: 'accounting-reporting-flow',
@@ -299,7 +299,7 @@ export const trScenariosContent: TrScenariosContent = {
                     'Süreç standardı kurmak isteyen ofisler',
                     'Görünürlük eksikliği yaşayan ekipler',
                 ],
-                primaryCta: 'Ofis Çözümünü İncele',
+                primaryCta: { label: 'Ofis Çözümünü İncele', href: '/iletisim' },
             },
         ],
     },
@@ -354,8 +354,8 @@ export const trScenariosContent: TrScenariosContent = {
     contactCta: {
         title: 'Süreciniz Bu Senaryolardan Birine Benziyor mu?',
         description: 'Eğer "bizim de tam olarak buna benzer bir tıkanıklığımız var" diyorsanız, birlikte analiz edelim.',
-        primaryCta: 'Kısa Değerlendirme Al',
-        secondaryCta: 'WhatsApp ile Yaz',
+        primaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
+        secondaryCta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905322521124' },
         helperText: 'İlk analizde herhangi bir teknik hazırlık gerekmez.',
     },
 };
