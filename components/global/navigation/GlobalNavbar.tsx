@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Logo } from '../../shared/ui/Logo';
 import { PrimaryButton } from '../../shared/ui/PrimaryButton';
 import { ContentContainer } from '../../shared/layout/ContentContainer';
-import { mergeClasses } from "@/lib/utils";
+import { mergeClasses } from "../../../lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 type GlobalNavbarProps = {
@@ -103,7 +103,7 @@ export function GlobalNavbar({ className }: GlobalNavbarProps) {
 
                     {/* CTA Area */}
                     <div className="flex items-center gap-3 relative z-10">
-                        <Link href={ctaConfig.href} className="hidden sm:block">
+                        <Link href={ctaConfig.href} className="hidden lg:block">
                             <PrimaryButton className="!px-5 !py-2.5 !text-[11px] font-bold whitespace-nowrap uppercase tracking-widest shadow-lg shadow-black/5">
                                 {ctaConfig.label}
                             </PrimaryButton>

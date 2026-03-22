@@ -5,7 +5,7 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 import { Logo } from '../../shared/ui/Logo';
 import { PrimaryButton } from '../../shared/ui/PrimaryButton';
 import { ContentContainer } from '../../shared/layout/ContentContainer';
-import { mergeClasses } from "@/lib/utils";
+import { mergeClasses } from "../../../lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 type CenterLocale = 'tr' | 'en';
@@ -179,7 +179,7 @@ export function CenterNavbar({ className }: CenterNavbarProps) {
                         </div>
 
                         <PrimaryButton 
-                            className="hidden md:flex !px-5 !py-2 !text-xs font-bold uppercase tracking-wider"
+                            className="hidden lg:flex !px-5 !py-2 !text-xs font-bold uppercase tracking-wider"
                             onClick={() => window.location.href = '/contact'}
                         >
                             {t.cta}

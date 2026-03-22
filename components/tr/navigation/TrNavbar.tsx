@@ -7,7 +7,7 @@ import { Logo } from '../../shared/ui/Logo';
 import { PrimaryButton } from '../../shared/ui/PrimaryButton';
 import { SecondaryButton } from '../../shared/ui/SecondaryButton';
 import { ContentContainer } from '../../shared/layout/ContentContainer';
-import { mergeClasses } from "@/lib/utils";
+import { mergeClasses } from "../../../lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 type TrNavbarProps = {
@@ -107,7 +107,7 @@ export function TrNavbar({ className }: TrNavbarProps) {
                                 </SecondaryButton>
                             </a>
                         </div>
-                        <Link href="/iletisim#form" className="hidden sm:block">
+                        <Link href="/iletisim#form" className="hidden lg:block">
                             <PrimaryButton className="!px-5 !py-2.5 !text-[12px] font-bold whitespace-nowrap uppercase tracking-tight shadow-lg shadow-black/5">
                                 Analiz Al
                             </PrimaryButton>
