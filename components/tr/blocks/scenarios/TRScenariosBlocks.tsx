@@ -606,15 +606,15 @@ export function TRScenariosContactCtaBlock() {
                         <div className="mt-16 pt-8 border-t border-neutral-100/60">
                             <div className="flex flex-wrap items-center justify-center gap-6 opacity-30 grayscale contrast-125">
                                 <span className="text-[9px] font-black uppercase tracking-[0.4em] text-neutral-900">
-                                    Strategic
+                                    Stratejik
                                 </span>
                                 <div className="w-1 h-1 rounded-full bg-neutral-400" />
                                 <span className="text-[9px] font-black uppercase tracking-[0.4em] text-neutral-900">
-                                    Operational
+                                    Operasyonel
                                 </span>
                                 <div className="w-1 h-1 rounded-full bg-neutral-400" />
                                 <span className="text-[9px] font-black uppercase tracking-[0.4em] text-neutral-900">
-                                    Automated
+                                    Otomatik
                                 </span>
                             </div>
                         </div>
