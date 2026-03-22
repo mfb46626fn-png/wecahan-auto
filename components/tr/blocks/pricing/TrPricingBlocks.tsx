@@ -954,7 +954,7 @@ export function TRPricingContactCtaBlock() {
                                 <FormField label="Ad Soyad" error={fieldErrors.fullName} htmlFor="fullName">
                                     <TextInput ref={fullNameRef} id="fullName" value={values.fullName} onChange={(e) => updateField("fullName", e.target.value)} placeholder={trBriefPlaceholders.fullName} />
                                 </FormField>
-                                <FormField label="İş E-postası" error={fieldErrors.workEmail} htmlFor="workEmail">
+                                <FormField label="E-posta" error={fieldErrors.workEmail} htmlFor="workEmail">
                                     <TextInput ref={workEmailRef} id="workEmail" type="email" value={values.workEmail} onChange={(e) => updateField("workEmail", e.target.value)} placeholder={trBriefPlaceholders.workEmail} />
                                 </FormField>
                                 <FormField label="Şirket Adı" error={fieldErrors.company} htmlFor="company">
