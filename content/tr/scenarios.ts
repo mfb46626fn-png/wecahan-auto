@@ -99,7 +99,7 @@ export const trScenariosContent: TrScenariosContent = {
         title: 'Otomasyonu Soyutluktan Çıkarıp Somut Akışlara Dönüştürüyoruz',
         description: 'Bu sayfada, klinikler ve ofisler için kurguladığımız örnek iş akış senaryolarını görebilir; kendi süreciniz için nasıl bir düzen kurulabileceğine dair fikir edinebilirsiniz.',
         primaryCta: { label: 'Benzer Sürecimi Anlat', href: '/iletisim' },
-        secondaryCta: { label: 'Çözüm Modellerini Gör', href: '/iletisim' },
+        secondaryCta: { label: 'Çözüm Modellerini Gör', href: '/paketler' },
         helperText: 'Gerçek referans uydurmak yerine, nasıl düşündüğümüzü gösteriyoruz.',
     },
     whyScenariosMatter: {
