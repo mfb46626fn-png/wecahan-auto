@@ -167,7 +167,7 @@ export const trPricingContent: TrPricingContent = {
     },
     analysisPricing: {
         title: 'Otomasyon Analizi',
-        band: '10.000 – 25.000 TL',
+        band: '10.000 – 18.000 TL',
         scope: [
             'Mevcut sürecin uçtan uca değerlendirilmesi',
             'Tekrar eden işlerin ve darboğazların tespiti',
