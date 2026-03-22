@@ -105,15 +105,8 @@ export function TRPricingHeroBlock() {
                                     </div>
                                 </div>
                                 
-                                <div className="pt-6 border-t border-neutral-100 flex items-center justify-between">
-                                    <div className="flex -space-x-2">
-                                        {[1, 2, 3].map((i) => (
-                                            <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-neutral-100 flex items-center justify-center overflow-hidden">
-                                                <div className="w-full h-full bg-neutral-200 animate-pulse" />
-                                            </div>
-                                        ))}
-                                    </div>
-                                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest text-right">
+                                <div className="pt-6 border-t border-neutral-100 flex items-center">
+                                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest text-left">
                                         Şeffaf Süreç Mantığı
                                     </p>
                                 </div>

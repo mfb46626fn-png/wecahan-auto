@@ -140,7 +140,7 @@ export const trPricingContent: TrPricingContent = {
         eyebrow: 'Fiyatlandırma Mantığı',
         title: 'Fiyatlandırma, Kapsamın Derinliğine Göre Şekillenir',
         description: 'Her işletmenin süreç yapısı farklı olduğu için nihai kapsam analiz sonrası netleşir. Yine de analiz, kurulum, bakım ve ek geliştirme mantığını burada açık şekilde görebilirsiniz.',
-        primaryCta: 'Kısa Değerlendirme Al',
+        primaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
         secondaryCta: 'Paketler Yapısını Gör',
     },
     pricingPhilosophy: {
@@ -362,7 +362,7 @@ export const trPricingContent: TrPricingContent = {
     finalCta: {
         title: 'Sürecinize Uygun Kapsamı Birlikte Netleştirelim',
         description: 'Fiyatlandırma bantları genel çerçeveyi gösterir. Net kapsam için mevcut sürecinizi kısa şekilde anlatmanız yeterlidir.',
-        primaryCta: 'Kısa Değerlendirme Al',
+        primaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
         secondaryCta: 'WhatsApp ile Yaz',
         trustPoints: [
             'Her işletmeye aynı paket önerilmez.',
