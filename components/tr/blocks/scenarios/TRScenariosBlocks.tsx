@@ -159,7 +159,10 @@ export function TRScenariosScenarioCategoriesBlock() {
                                     {category.description}
                                 </BodyText>
 
-                                <div className="flex items-center gap-2 text-xs font-bold text-neutral-900 group-hover:gap-3 transition-all">
+                                <a 
+                                    href={`#${category.id === 'clinics' ? 'clinic-scenarios' : 'accounting-scenarios'}`}
+                                    className="inline-flex items-center gap-2 text-xs font-bold text-neutral-900 group-hover:gap-3 transition-all cursor-pointer"
+                                >
                                     <span>Örnekleri İncele</span>
                                     <svg 
                                         className="w-4 h-4" 
@@ -169,7 +172,7 @@ export function TRScenariosScenarioCategoriesBlock() {
                                     >
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                     </svg>
-                                </div>
+                                </a>
                             </div>
                         </CardBase>
                     ))}
@@ -197,12 +200,16 @@ export function TRScenariosFeaturedScenariosBlock() {
                 />
 
                 <div className="grid gap-8 lg:grid-cols-2 max-w-7xl mx-auto">
-                    {featuredScenarios.items.map((scenario) => (
-                        <CardBase 
-                            key={scenario.id}
-                            size="lg"
-                            className="flex flex-col bg-white border-neutral-100 shadow-sm hover:shadow-xl hover:shadow-neutral-200/20 transition-all duration-500 rounded-[2.5rem] p-8 md:p-12"
-                        >
+                    {featuredScenarios.items.map((scenario, index) => {
+                        const isFirstOfCategory = featuredScenarios.items.findIndex(s => s.category === scenario.category) === index;
+                        const scrollId = isFirstOfCategory ? (scenario.category === 'clinics' ? 'clinic-scenarios' : 'accounting-scenarios') : undefined;
+
+                        return (
+                            <div key={scenario.id} id={scrollId} className="scroll-mt-10 md:scroll-mt-32 flex flex-col">
+                                <CardBase 
+                                    size="lg"
+                                    className="flex flex-col h-full bg-white border-neutral-100 shadow-sm hover:shadow-xl hover:shadow-neutral-200/20 transition-all duration-500 rounded-[2.5rem] p-8 md:p-12"
+                                >
                             <div className="flex items-center gap-3 mb-6">
                                 <span className={`h-2 w-2 rounded-full ${scenario.category === 'clinics' ? 'bg-blue-500' : 'bg-orange-500'}`} />
                                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400">
@@ -280,8 +287,10 @@ export function TRScenariosFeaturedScenariosBlock() {
                                     </PrimaryButton>
                                 </a>
                             </div>
-                        </CardBase>
-                    ))}
+                                </CardBase>
+                            </div>
+                        );
+                    })}
                 </div>
 
                 <div className="mt-20 text-center">
