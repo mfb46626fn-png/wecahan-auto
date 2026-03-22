@@ -233,7 +233,7 @@ export const trPricingContent: TrPricingContent = {
         plans: [
             {
                 title: 'Temel Bakım',
-                band: '10.000 – 18.000 TL / ay',
+                band: '5.000 – 10.000 TL / ay',
                 suitableFor: 'Küçük kapsamlı kurulumlar ve sınırlı destek ihtiyacı olan ekipler.',
                 scope: [
                     'Sistemlerin temel izlenmesi',
@@ -243,7 +243,7 @@ export const trPricingContent: TrPricingContent = {
             },
             {
                 title: 'Standart Bakım',
-                band: '18.000 – 30.000 TL / ay',
+                band: '10.000 – 22.500 TL / ay',
                 suitableFor: 'Aktif kullanılan sistemler ve düzenli iyileştirme bekleyen ekipler.',
                 scope: [
                     'Düzenli sistem izleme',
@@ -253,7 +253,7 @@ export const trPricingContent: TrPricingContent = {
             },
             {
                 title: 'Genişletilmiş Bakım',
-                band: '30.000 – 55.000 TL / ay',
+                band: '22.500 – 35.000 TL / ay',
                 suitableFor: 'Yoğun operasyonlar ve öncelikli destek bekleyen geniş yapılar.',
                 scope: [
                     'Aktif ve öncelikli izleme',
