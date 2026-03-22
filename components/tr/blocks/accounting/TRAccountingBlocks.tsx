@@ -1158,9 +1158,9 @@ export function TRAccountingContactCtaBlock() {
                                 </a>
                                 
                                 <div className="mt-10 flex flex-wrap items-center gap-6 opacity-40 grayscale pointer-events-none">
-                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Analyze</span>
-                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Automate</span>
-                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Maintain</span>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Analiz</span>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Otomasyon</span>
+                                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-900">Bakım</span>
                                 </div>
                             </div>
                         </div>
