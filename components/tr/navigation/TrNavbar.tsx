@@ -57,7 +57,7 @@ export function TrNavbar({ className }: TrNavbarProps) {
         <>
             <header 
                 className={mergeClasses(
-                    "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+                    "fixed top-0 left-0 right-0 z-50 transition-[padding] duration-500 ease-in-out will-change-[padding]",
                     isScrolled ? "py-2" : "py-4",
                     className
                 )}
@@ -65,9 +65,9 @@ export function TrNavbar({ className }: TrNavbarProps) {
                 <ContentContainer size="xl">
                     <div 
                         className={mergeClasses(
-                            "relative flex items-center justify-between px-6 py-2 rounded-2xl transition-all duration-500",
+                            "relative flex items-center justify-between px-6 py-2 rounded-2xl transition-[background-color,border-color,box-shadow] duration-500 ease-in-out will-change-[background-color,border-color,box-shadow]",
                             isScrolled 
-                                ? "bg-white/80 backdrop-blur-xl shadow-lg border border-white/20" 
+                                ? "bg-white/90 md:bg-white/80 backdrop-blur-md md:backdrop-blur-xl shadow-lg border border-white/20" 
                                 : "bg-transparent border border-transparent"
                         )}
                     >
@@ -141,11 +141,11 @@ export function TrNavbar({ className }: TrNavbarProps) {
                 <AnimatePresence>
                     {isMenuOpen && (
                         <motion.div 
-                            className="fixed inset-0 bg-white z-[999] flex flex-col h-[100dvh] md:hidden"
+                            className="fixed inset-0 bg-white z-[999] flex flex-col h-[100dvh] md:hidden will-change-transform"
                             initial={{ x: "100%" }}
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
-                            transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                            transition={{ type: "spring", damping: 30, stiffness: 300, mass: 0.8 }}
                         >
                             {/* Sidebar Header */}
                             <div className="flex h-20 items-center justify-between px-6 border-b border-gray-50">

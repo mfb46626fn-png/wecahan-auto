@@ -77,7 +77,7 @@ export function TRClinicsHeroBlock() {
                     </div>
 
                     <div className="relative">
-                        <div className="absolute -inset-4 rounded-[2.5rem] bg-neutral-200/50 blur-2xl" aria-hidden="true" />
+                        <div className="absolute -inset-4 rounded-[2.5rem] bg-neutral-200/50 blur-xl" aria-hidden="true" />
                         
                         <CardBase size="lg" className="relative shadow-2xl shadow-neutral-200/50 border-neutral-100">
                             <div className="space-y-6">

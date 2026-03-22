@@ -84,9 +84,9 @@ export function TRAccountingHeroBlock() {
                     </div>
 
                     <div className="relative">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-white rounded-full blur-[100px] -z-10" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-white rounded-full blur-3xl -z-10" />
                         
-                        <CardBase size="lg" className="relative shadow-xl shadow-neutral-200/40 border-neutral-100 bg-white/80 backdrop-blur-sm rounded-[2rem] p-8 md:p-10">
+                        <CardBase size="lg" className="relative shadow-xl shadow-neutral-200/40 border-neutral-100 bg-white/95 md:bg-white/80 md:backdrop-blur-sm rounded-[2rem] p-8 md:p-10">
                             <div className="space-y-8">
                                 <div>
                                     <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 mb-6 flex items-center gap-2">
@@ -570,7 +570,7 @@ export function TRAccountingMaintenanceLevelsBlock() {
                 </div>
 
                 <div className="mt-20 max-w-2xl mx-auto">
-                    <CardBase size="sm" className="bg-white/80 backdrop-blur-sm border-neutral-100 p-6 rounded-2xl flex items-center gap-6">
+                    <CardBase size="sm" className="bg-white/95 md:bg-white/80 md:backdrop-blur-sm border-neutral-100 p-6 rounded-2xl flex items-center gap-6">
                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-400">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -1169,7 +1169,7 @@ export function TRAccountingContactCtaBlock() {
                             onSubmit={handleSubmit} 
                             className="space-y-6 rounded-[2.5rem] border border-neutral-100 bg-neutral-50/30 p-8 md:p-12 shadow-sm relative overflow-hidden group hover:border-neutral-200 transition-all duration-500"
                         >
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-black/[0.01] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-black/[0.01] rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
                             
                             <div className="grid gap-6 sm:grid-cols-2">
                                 <FormField label="Ad Soyad" error={fieldErrors.fullName} htmlFor="fullName">
