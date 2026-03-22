@@ -225,7 +225,7 @@ export const trAccountingContent: TrAccountingContent = {
             'Kurumsallaşma yolunda operasyonel düzen arayan yapılar',
         ],
         primaryCta: 'Sürecimi Anlat',
-        secondaryCta: 'Kısa Değerlendirme Al',
+        secondaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
     },
     solutionModules: {
         title: 'Muhasebe Ofislerine Özel Çözüm Modülleri',
@@ -419,7 +419,7 @@ export const trAccountingContent: TrAccountingContent = {
             'Aylık bakım ve destek katmanı derinliği',
         ],
         primaryCta: 'Fiyatlandırma Mantığını Gör',
-        secondaryCta: 'Kısa Değerlendirme Al',
+        secondaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
     },
     fitCheck: {
         title: 'Bu Çözüm Sizin Ofisinize Uygun mu?',

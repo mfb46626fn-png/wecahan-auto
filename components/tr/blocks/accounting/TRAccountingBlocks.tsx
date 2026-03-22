@@ -889,8 +889,8 @@ export function TRAccountingPricingLogicBlock() {
                                 {resolveCtaLabel(pricingLogic.primaryCta)}
                             </PrimaryButton>
                         </a>
-                        <a href="#fitness-check" className="w-full sm:w-auto">
-                            <SecondaryButton className="w-full sm:w-auto !text-white !border-white/20 hover:!bg-white/10">
+                        <a href="/iletisim" className="w-full sm:w-auto">
+                            <SecondaryButton className="w-full sm:w-auto !text-white !border-white/20 !bg-transparent hover:!bg-white/10">
                                 {resolveCtaLabel(pricingLogic.secondaryCta)}
                             </SecondaryButton>
                         </a>
