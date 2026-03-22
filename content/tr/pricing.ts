@@ -191,7 +191,7 @@ export const trPricingContent: TrPricingContent = {
         levels: [
             {
                 title: 'Hafif Kurulum',
-                band: '25.000 – 50.000 TL',
+                band: '20.000 – 40.000 TL',
                 suitableFor: 'Tek ana süreci çözmek isteyen küçük klinikler ve butik ofisler.',
                 scope: [
                     'Tek ana iş akışı kurulumu',
@@ -203,7 +203,7 @@ export const trPricingContent: TrPricingContent = {
             },
             {
                 title: 'Orta Seviye Kurulum',
-                band: '50.000 – 90.000 TL',
+                band: '45.000 – 80.000 TL',
                 suitableFor: 'Birden fazla tekrarlayan süreci olan, aktif talep ve evrak akışı yöneten ekipler.',
                 scope: [
                     '2-3 ana iş akışı entegrasyonu',
@@ -215,7 +215,7 @@ export const trPricingContent: TrPricingContent = {
             },
             {
                 title: 'Gelişmiş Kurulum',
-                band: '90.000 – 180.000 TL',
+                band: '80.000 – 150.000 TL',
                 suitableFor: 'Yoğun operasyonu olan, çok kanallı akış yöneten ve derin raporlama isteyen işletmeler.',
                 scope: [
                     'Çok adımlı ve kompleks akışlar',
