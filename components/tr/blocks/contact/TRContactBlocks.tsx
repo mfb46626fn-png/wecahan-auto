@@ -696,7 +696,7 @@ export function TRContactContactCtaBlock() {
                                     href={resolveCtaHref(contactCta.primaryCta, '#form')}
                                     className="w-full sm:w-auto"
                                 >
-                                    <PrimaryButton className="w-full sm:w-auto !px-12 !py-4.5 bg-white text-neutral-900 border-white hover:bg-neutral-100 shadow-xl shadow-black/10 text-sm font-bold tracking-tight">
+                                    <PrimaryButton className="w-full sm:w-auto !px-12 !py-4.5 !bg-white !text-neutral-900 border-white hover:!bg-neutral-100 shadow-xl shadow-black/10 text-sm font-bold tracking-tight">
                                         {resolveCtaLabel(contactCta.primaryCta)}
                                     </PrimaryButton>
                                 </a>
@@ -706,7 +706,7 @@ export function TRContactContactCtaBlock() {
                                     rel="noopener noreferrer"
                                     className="w-full sm:w-auto"
                                 >
-                                    <SecondaryButton className="w-full sm:w-auto !px-12 !py-4.5 bg-neutral-800 text-white border-neutral-700 hover:bg-neutral-700 text-sm font-bold tracking-tight">
+                                    <SecondaryButton className="w-full sm:w-auto !px-12 !py-4.5 !bg-transparent !text-white !border-white/20 hover:!bg-white/5 text-sm font-bold tracking-tight">
                                         {resolveCtaLabel(contactCta.secondaryCta)}
                                     </SecondaryButton>
                                 </a>
