@@ -36,7 +36,7 @@ export function TRPackagesHeroBlock() {
 
     return (
         <SectionWrapper className="overflow-hidden bg-white">
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                     <div className="flex flex-col items-start text-left">
                         {hero.eyebrow && (
@@ -255,7 +255,7 @@ export function TRPackagesSetupPackagesBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     eyebrow="Aşama 2"
                     title={setupPackages.title}
@@ -388,7 +388,7 @@ export function TRPackagesMaintenancePackagesBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     eyebrow="Aşama 3"
                     title={maintenancePackages.title}
@@ -511,7 +511,7 @@ export function TRPackagesAdditionalDevelopmentBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-20 lg:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={additionalDevelopment.title}
                     description={additionalDevelopment.description}
@@ -582,7 +582,7 @@ export function TRPackagesIncludedScopeBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={includedScope.title}
                     description={includedScope.description}
@@ -649,7 +649,7 @@ export function TRPackagesNotIncludedBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={notIncluded.title}
                     description={notIncluded.description}
@@ -712,7 +712,7 @@ export function TRPackagesDeliverablesAndClientContributionBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title="Teslimatlar ve Katkı Süreci"
                     description="Şeffaf bir iş birliği için neleri teslim edeceğimizi ve hangi noktalarda sizin desteğinize ihtiyaç duyacağımızı netleştiriyoruz."
@@ -797,7 +797,7 @@ export function TRPackagesFitCheckBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title="Doğru Eşleşme Analizi"
                     description="Hangi durumlarda en yüksek verimi alacağımızı ve hangi beklentilerin bizim modelimize uygun olmadığını dürüstçe paylaşıyoruz."
@@ -896,7 +896,7 @@ export function TRPackagesContactCtaBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-16 md:py-20">
                 <CardBase
                     size="lg"
                     className="flex flex-col items-center text-center p-10 md:p-20 bg-neutral-900 border-neutral-800 text-white overflow-hidden relative shadow-2xl shadow-neutral-200 rounded-[2.5rem]"

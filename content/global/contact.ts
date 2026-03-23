@@ -40,9 +40,9 @@ export const globalContactContent = {
             },
             {
                 title: "Direct Email",
-                bestUse: "Best for formal correspondence, detailed documents, or cross-firm inquiries.",
+                bestUse: "Best for those who prefer to share written context and problem areas before a live discussion.",
                 whyItWorks: "It maintained a formal written trail for initial operational context exchanges.",
-                cta: { label: "Send an Email", href: "mailto:hello@wecahan.com" }
+                cta: { label: "Send an Email", href: "mailto:info@wecahan.com" }
             }
         ]
     },
@@ -181,7 +181,7 @@ export const globalContactContent = {
         secondaryLinks: [
             { label: "View Pricing Model", href: "/pricing" },
             { label: "View Use Cases", href: "/use-cases" },
-            { label: "Send an Email", href: "mailto:hello@wecahan.com" }
+            { label: "Send an Email", href: "mailto:info@wecahan.com" }
         ]
     }
 };

@@ -44,7 +44,7 @@ export function TRClinicsHeroBlock() {
 
     return (
         <SectionWrapper className="overflow-hidden bg-neutral-50/50">
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                     <div className="flex flex-col items-start text-left">
                         {hero.eyebrow && (
@@ -177,7 +177,7 @@ export function TRClinicsWhatWeHelpImproveBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={improvements.title}
                     description={improvements.description}
@@ -229,7 +229,7 @@ export function TRClinicsFlagshipPackageBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={flagshipPackage.title}
                     description={flagshipPackage.description}
@@ -312,7 +312,7 @@ export function TRClinicsSolutionModulesBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={solutionModules.title}
                     description={solutionModules.description}
@@ -365,7 +365,7 @@ export function TRClinicsSetupLevelsBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={setupLevels.title}
                     description={setupLevels.description}
@@ -441,7 +441,7 @@ export function TRClinicsMaintenanceLevelsBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={maintenanceLevels.title}
                     description={maintenanceLevels.description}
@@ -520,7 +520,7 @@ export function TRClinicsIncludedScopeBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whatsIncluded.title}
                     description={whatsIncluded.description}
@@ -607,7 +607,7 @@ export function TRClinicsExampleWorkflowBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={exampleWorkflows.title}
                     description={exampleWorkflows.description}
@@ -667,7 +667,7 @@ export function TRClinicsPricingLogicBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-16 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={pricingLogic.title}
                     description={pricingLogic.description}
@@ -885,12 +885,17 @@ export function TRClinicsContactCtaBlock() {
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     siteFamily: "tr",
-                    ...values
+                    formName: "clinics_brief",
+                    sourceUrl: window.location.href,
+                    ...values,
+                    phone: "",
+                    country: "",
+                    sector: "clinics", // Sector marked as clinics
                 }),
             });
 

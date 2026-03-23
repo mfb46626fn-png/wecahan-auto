@@ -80,11 +80,6 @@ export function FooterGlobal({ className }: FooterGlobalProps) {
                                         Book a Discovery Call
                                     </Link>
                                 </li>
-                                <li>
-                                    <Link href="/why-us" className="text-[13px] font-bold text-neutral-600 transition-colors hover:text-neutral-900">
-                                        Why Us
-                                    </Link>
-                                </li>
                             </ul>
                         </div>
                         <div>

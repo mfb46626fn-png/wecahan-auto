@@ -44,10 +44,12 @@ interface CallVsBriefContent {
     call: {
         title: string;
         bestFor: string[];
+        cta?: CtaConfig;
     };
     brief: {
         title: string;
         bestFor: string[];
+        cta?: CtaConfig;
     };
 }
 
@@ -87,7 +89,7 @@ export const globalBookACallContent: GlobalBookACallContent = {
         eyebrow: 'Discovery Entry',
         title: 'Discovery starts with context, not generic demos',
         description: 'This call is designed to understand your current operational frictions, determine fit, and identify the most sensible starting scope for your firm. No force-feeding, no sales traps.',
-        primaryCta: 'Continue to Scheduling',
+        primaryCta: { label: 'Continue to Scheduling', href: '#scheduling' },
         secondaryCta: { label: 'Send Workflow Brief Instead', href: '/contact' },
     },
     callPurpose: {
@@ -204,6 +206,7 @@ export const globalBookACallContent: GlobalBookACallContent = {
                 'Ready for a 15-minute context talk',
                 'Prefer direct discussion on scope',
             ],
+            cta: { label: 'Schedule Call', href: '#scheduling' },
         },
         brief: {
             title: 'Workflow Brief',
@@ -212,6 +215,7 @@ export const globalBookACallContent: GlobalBookACallContent = {
                 'Not ready for a live meeting',
                 'Deep data/logic needs to be shared',
             ],
+            cta: { label: 'Send Brief', href: '/contact' },
         },
     },
     scheduling: {

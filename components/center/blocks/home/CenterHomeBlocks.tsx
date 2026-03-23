@@ -193,7 +193,7 @@ export function CenterHomeWhatWeAutomateBlock({ content, className }: CenterHome
 
     return (
         <SectionWrapper id="what-we-automate" className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -259,7 +259,7 @@ export function CenterHomeHowWeWorkBlock({ content, className }: CenterHomeHowWe
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -326,7 +326,7 @@ export function CenterHomeExampleWorkflowScenariosBlock({ content, className }: 
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -444,7 +444,7 @@ export function CenterHomeWhyThisStructureWorksBlock({ content, className }: Cen
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 bg-slate-900 rounded-[2rem] md:rounded-[3rem] text-white">
+            <ContentContainer className="py-8 md:py-16 bg-slate-900 rounded-[2rem] md:rounded-[3rem] text-white">
                 <SectionHeader
                     title={<span className="text-white text-2xl md:text-3xl lg:text-4xl">{title}</span>}
                     description={<span className="text-slate-400">{description}</span>}
@@ -510,7 +510,7 @@ export function CenterHomeSelectedUseCaseExamplesBlock({ content, className }: C
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-20">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -614,7 +614,7 @@ export function CenterHomeContactBriefSectionBlock({ content, className }: Cente
 
     return (
         <SectionWrapper id="brief" className={className}>
-            <ContentContainer className="py-16 md:py-24 lg:py-28">
+            <ContentContainer className="py-12 md:py-16 lg:py-20">
                 <div className="max-w-4xl mx-auto">
                     <CardBase 
                         size="lg" 
@@ -702,7 +702,7 @@ export function HeroBlockCenter({ content, className }: HeroBlockCenterProps) {
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="flex flex-col items-center text-center py-12 md:py-16 lg:py-20">
+            <ContentContainer className="flex flex-col items-center text-center py-8 md:py-12 lg:py-16">
                 {eyebrow && (
                     <SectionEyebrow className="mb-4">
                         {eyebrow}
@@ -974,16 +974,21 @@ export function CenterBriefFormBlock({
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
                     siteFamily: "center",
+                    formName: "home_brief",
+                    sourceUrl: window.location.href,
                     fullName: values.fullName,
                     workEmail: values.workEmail,
                     company: values.company,
+                    phone: "",
+                    country: "",
+                    sector: "",
                     inquiryType: values.inquiryType,
                     message: values.message,
                     consent: values.consent,
@@ -1240,7 +1245,7 @@ export function CenterFinalCtaBlock({ content, className }: CenterFinalCtaBlockP
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-20">
+            <ContentContainer className="py-12 md:py-16">
                 <CardBase className="flex flex-col items-center text-center p-8 md:p-12 bg-gray-50 border-gray-100 shadow-sm">
                     <SectionTitle
                         size="lg"

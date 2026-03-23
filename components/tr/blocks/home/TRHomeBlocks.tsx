@@ -81,7 +81,7 @@ export function HeroBlockTR({ content, className }: HeroBlockTrProps) {
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="flex flex-col items-center text-center py-12 md:py-16 lg:py-20">
+            <ContentContainer className="flex flex-col items-center text-center py-8 md:py-12 lg:py-16">
                 {eyebrow && (
                     <SectionEyebrow className="mb-4">
                         {eyebrow}
@@ -152,7 +152,7 @@ export function TRServicesBlock({ content, className }: TRServicesBlockProps) {
 
     return (
         <SectionWrapper className={className} id="services">
-            <ContentContainer className="py-8 md:py-12">
+            <ContentContainer className="py-6 md:py-8">
                 <SectionHeader
                     align="center"
                     eyebrow={eyebrow}
@@ -206,7 +206,7 @@ export function TRWorkflowBlock({ content, className }: TRWorkflowBlockProps) {
 
     return (
         <SectionWrapper className={`${className} scroll-mt-20`} id="workflow">
-            <ContentContainer className="py-12 md:py-16 bg-neutral-50 rounded-2xl md:rounded-3xl border border-neutral-200/60">
+            <ContentContainer className="py-8 md:py-12 bg-neutral-50 rounded-2xl md:rounded-3xl border border-neutral-200/60">
                 <SectionHeader
                     align="center"
                     eyebrow={eyebrow}
@@ -328,16 +328,21 @@ export function TRBriefFormBlock({
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
                     siteFamily: "tr",
+                    formName: "home_brief",
+                    sourceUrl: window.location.href,
                     fullName: values.fullName,
                     workEmail: values.workEmail,
                     company: values.company,
+                    phone: "",
+                    country: "",
+                    sector: "",
                     inquiryType: values.inquiryType,
                     message: values.message,
                     consent: values.consent,
@@ -568,7 +573,7 @@ export function TRFinalCtaBlock({ content, className }: TRFinalCtaBlockProps) {
 
     return (
         <SectionWrapper className={className} id="final-cta">
-            <ContentContainer className="py-8 md:py-12">
+            <ContentContainer className="py-6 md:py-8">
                 <CardBase className="flex flex-col items-center text-center p-8 md:p-12 bg-neutral-100 border-neutral-200">
                     <SectionTitle
                         size="lg"

@@ -50,7 +50,7 @@ export function TRPricingHeroBlock() {
 
     return (
         <SectionWrapper className="overflow-hidden bg-neutral-50/50">
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                     <div className="flex flex-col items-start text-left">
                         {hero.eyebrow && (
@@ -288,7 +288,7 @@ export function TRPricingSetupPackagesBlock() {
     return (
         <div id="setup-packages">
             <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     eyebrow="Adım 2"
                     title={setupPackages.title}
@@ -399,7 +399,7 @@ export function TRPricingMaintenancePlansBlock() {
     return (
         <div id="maintenance-plans">
             <SectionWrapper className="bg-neutral-50/50">
-                <ContentContainer className="py-12 md:py-24">
+                <ContentContainer className="py-12 md:py-16">
                     <SectionHeader
                         eyebrow="Adım 3"
                         title={maintenancePlans.title}
@@ -506,7 +506,7 @@ export function TRPricingIncludedScopeBlock() {
 
     return (
         <SectionWrapper id="included-scope" className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title="Hizmet Kapsamı ve Sınırlar"
                     description="Fiyatlandırmanın neyi kapsayıp neyi kapsamadığını dürüstçe ortaya koyuyor, sisli satış alanlarını en baştan temizliyoruz."
@@ -593,7 +593,7 @@ export function TRPricingWhatAffectsPriceBlock() {
 
     return (
         <SectionWrapper id="what-affects-price" className="bg-neutral-50/50">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={howPricingIsCalculated.title}
                     description={howPricingIsCalculated.description}
@@ -639,7 +639,7 @@ export function TRPricingAdditionalDevelopmentBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={additionalDevLogic.title}
                     description="Bakım süreçlerinden bağımsız, sisteminize yeni yetenekler ve modüller eklemek istediğinizde uyguladığımız şeffaf fiyatlandırma mantığı."
@@ -730,7 +730,7 @@ export function TRPricingWhoThisIsForBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whoThisIsFor.title}
                     description={whoThisIsFor.description}
@@ -785,7 +785,7 @@ export function TRPricingFaqBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={faq.title}
                     description="Fiyatlandırma, kapsam ve süreçler hakkında en çok merak edilen soruları şeffaf bir şekilde cevaplıyoruz."
@@ -892,12 +892,17 @@ export function TRPricingContactCtaBlock() {
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     siteFamily: "tr",
-                    ...values
+                    formName: "pricing_brief",
+                    sourceUrl: window.location.href,
+                    ...values,
+                    phone: "",
+                    country: "",
+                    sector: "",
                 }),
             });
 

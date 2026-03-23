@@ -47,7 +47,7 @@ export function GlobalAccountingHeroBlock({ content, className }: { content: any
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="flex flex-col items-center text-center py-16 md:py-24 lg:py-32">
+            <ContentContainer className="flex flex-col items-center text-center py-8 md:py-16 lg:py-20">
                 {eyebrow && <SectionEyebrow className="mb-4">{eyebrow}</SectionEyebrow>}
                 <SectionTitle size="lg" className="mb-6 max-w-4xl tracking-tight leading-[1.1]">
                     {title}
@@ -97,7 +97,7 @@ export function GlobalAccountingFrictionsBlock({ content, className }: { content
     const { eyebrow, title, description, items } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/30 ${className}`}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader eyebrow={eyebrow} title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {items.map((item: any, idx: number) => (
@@ -123,7 +123,7 @@ export function GlobalAccountingImprovementsBlock({ content, className }: { cont
     const { eyebrow, title, description, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader eyebrow={eyebrow} title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     {items.map((item: any, idx: number) => (
@@ -146,7 +146,7 @@ export function GlobalAccountingFlagshipPackageBlock({ content, className }: { c
     const { title, description, scope, suitableFor, primaryCta, secondaryCta } = content;
     return (
         <SectionWrapper className={`bg-neutral-900 text-white ${className}`}>
-            <ContentContainer className="py-16 md:py-24 lg:py-32">
+            <ContentContainer className="py-12 md:py-16 lg:py-20">
                 <div className="grid gap-10 md:gap-16 lg:grid-cols-2 lg:items-center">
                     <div>
                         <SectionEyebrow className="mb-4 text-neutral-500">Flagship Solution</SectionEyebrow>
@@ -217,7 +217,7 @@ export function GlobalAccountingSolutionModulesBlock({ content, className }: { c
     const { title, description, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {items.map((item: any, idx: number) => (
@@ -251,7 +251,7 @@ export function GlobalAccountingSetupLevelsBlock({ content, className }: { conte
     const { title, description, items } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/50 ${className}`}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-8 sm:grid-cols-3 max-w-5xl mx-auto">
                     {items.map((item: any, idx: number) => (
@@ -282,7 +282,7 @@ export function GlobalAccountingMaintenanceLevelsBlock({ content, className }: {
     const { title, description, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-8 sm:grid-cols-3 max-w-6xl mx-auto">
                     {items.map((item: any, idx: number) => (
@@ -330,9 +330,9 @@ export function GlobalAccountingIncludedExcludedBlock({ content, className }: { 
     const { title, description, included, notIncluded } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/20 ${className}`}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
-                <div className="grid gap-12 lg:grid-cols-2 lg:max-w-5xl lg:mx-auto">
+                <div className="grid gap-12 md:grid-cols-2 max-w-4xl mx-auto px-4 md:px-0">
                     <div>
                         <div className="flex items-center gap-4 mb-10">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-900 text-white">
@@ -377,7 +377,7 @@ export function GlobalAccountingExampleWorkflowBlock({ content, className }: { c
     const { title, description, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-16 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
                 <div className="grid gap-16 max-w-4xl mx-auto">
                     {items.map((item: any, idx: number) => (
@@ -409,7 +409,7 @@ export function GlobalAccountingPricingLogicBlock({ content, className }: { cont
     const { title, description, factors, primaryCta, secondaryCta } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/30 ${className}`}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <div className="grid gap-10 md:gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                     <div>
                         <SectionEyebrow className="mb-4 text-neutral-400">Investment Model</SectionEyebrow>
@@ -451,9 +451,9 @@ export function GlobalAccountingFitBlock({ content, className }: { content: any,
     const { title, description, goodFit, notGoodFit } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-20 lg:mb-24" />
-                <div className="grid gap-8 lg:grid-cols-2 max-w-5xl mx-auto">
+                <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto px-4 md:px-0">
                     <CardBase className="flex flex-col p-6 md:p-10 bg-white border-neutral-100 rounded-[2.5rem] shadow-sm">
                         <div className="flex items-center gap-4 mb-10">
                             <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-neutral-900 text-white">
@@ -498,7 +498,7 @@ export function GlobalAccountingFinalCtaBlock({ content, className }: { content:
     const { title, description, primaryCta, secondaryCta, helperText } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <CardBase className="relative overflow-hidden flex flex-col p-6 md:p-16 bg-black border-none shadow-2xl rounded-[2.5rem]">
                     <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-neutral-800/30 blur-3xl" />
                     <div className="relative z-10 grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:items-center">

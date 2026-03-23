@@ -25,7 +25,7 @@ export function CenterWhyUsHeroBlock({ content, className }: CenterWhyUsHeroBloc
     const { title, description, trustStatement } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="relative py-12 md:py-24 lg:py-32">
+            <ContentContainer className="relative py-8 md:py-16 lg:py-20">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-indigo-50/30 rounded-full blur-[80px] md:blur-[120px] -z-10 pointer-events-none" />
                 
                 <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -66,7 +66,7 @@ export function CenterWhyUsOptimizationBlock({ content, className }: CenterWhyUs
     const { title, description, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -120,7 +120,7 @@ export function CenterWhyUsMethodologyBlock({ content, className }: CenterWhyUsM
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 bg-slate-50/50 rounded-[2.5rem] md:rounded-[3rem] border border-slate-100">
+            <ContentContainer className="py-8 md:py-16 bg-slate-50/50 rounded-[2.5rem] md:rounded-[3rem] border border-slate-100">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -166,7 +166,7 @@ export function CenterWhyUsPhilosophyBlock({ content, className }: CenterWhyUsPh
     const { title, description, logicPoints } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24">
+            <ContentContainer className="py-8 md:py-16">
                 <div className="max-w-4xl mx-auto bg-slate-900 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 lg:p-20 text-white overflow-hidden relative">
                     {/* Visual Decor */}
                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px]" />
@@ -207,7 +207,7 @@ export function CenterWhyUsTransparencyBlock({ content, className }: CenterWhyUs
     const { title, description, proofPoints } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-20 md:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -252,7 +252,7 @@ export function CenterWhyUsIdealFitBlock({ content, className }: CenterWhyUsIdea
     const { title, description, criteria } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-20 md:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <SectionHeader
                     title={title}
                     description={description}
@@ -319,7 +319,7 @@ export function CenterWhyUsContactBridgeBlock({ content, className }: CenterWhyU
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 px-4 md:px-0">
+            <ContentContainer className="py-16 md:py-20 px-4 md:px-0">
                 <div className="max-w-4xl mx-auto bg-white border border-slate-100 shadow-2xl shadow-slate-200/60 rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 lg:p-20 text-center relative overflow-hidden">
                     {/* Background Pattern */}
                     <div className="absolute inset-0 opacity-[0.03] pointer-events-none -z-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:24px_24px]" />

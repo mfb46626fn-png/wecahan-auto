@@ -37,7 +37,7 @@ export function TRContactHeroBlock() {
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neutral-50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 -z-10 opacity-60" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-neutral-100/30 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4 -z-10" />
 
-            <ContentContainer className="pt-24 pb-20 md:pt-32 md:pb-28 lg:pt-40 lg:pb-36">
+            <ContentContainer className="pt-16 pb-12 md:pt-24 md:pb-20 lg:pt-32 lg:pb-24">
                 <div className="max-w-4xl mx-auto text-center">
                     <SectionHeader
                         eyebrow={hero.eyebrow}
@@ -89,7 +89,7 @@ export function TRContactOptionsOverviewBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={contactOptionsOverview.title}
                     description={contactOptionsOverview.description}
@@ -249,15 +249,19 @@ export function TRContactMainContactFormBlock() {
         try {
             const payload = {
                 siteFamily: 'tr',
+                formName: 'contact',
+                sourceUrl: window.location.href,
                 fullName: values.name,
                 workEmail: values.email,
+                phone: values.phone,
                 company: values.company,
+                sector: values.sector,
                 inquiryType: values.inquiryType,
-                message: `[Sektör: ${values.sector}] [Telefon: ${values.phone}]\n\n${values.message}`,
+                message: values.message,
                 consent: values.consent,
             };
 
-            const response = await fetch('/api/brief', {
+            const response = await fetch('/api/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
@@ -300,7 +304,7 @@ export function TRContactMainContactFormBlock() {
     return (
         <div id="form" className="scroll-mt-20">
             <SectionWrapper className="bg-white">
-                <ContentContainer className="py-20 md:py-32">
+                <ContentContainer className="py-12 md:py-16">
                     <div className="max-w-3xl mx-auto">
                         <SectionHeader
                             title={mainContactForm.title}
@@ -476,7 +480,7 @@ export function TRContactWhatHappensNextBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whatHappensNext.title}
                     description={whatHappensNext.description}
@@ -533,7 +537,7 @@ export function TRContactFitReminderBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={fitReminder.title}
                     description={fitReminder.description}
@@ -626,7 +630,7 @@ export function TRContactFaqMicroBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={faqMicro.title}
                     description={faqMicro.description}
@@ -673,7 +677,7 @@ export function TRContactContactCtaBlock() {
 
     return (
         <SectionWrapper className="bg-white border-t border-neutral-100">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <div className="max-w-4xl mx-auto">
                     <CardBase
                         size="lg"

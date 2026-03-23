@@ -22,12 +22,12 @@ export const globalUseCasesContent = {
         title: "Workflow examples for recurring operational friction",
         description: "These are not static templates. They are structured examples of how real operational friction can be translated into a cleaner, architected workflow layer.",
         primaryCta: {
-            label: "Send Workflow Brief",
-            href: "/book-a-call#brief"
+            label: "Book a Discovery Call",
+            href: "/book-a-call"
         },
         secondaryCta: {
-            label: "Book Discovery Call",
-            href: "/book-a-call"
+            label: "Send Workflow Brief",
+            href: "/contact"
         },
         helperBullets: [
             "Structured Proof",
@@ -262,12 +262,12 @@ export const globalUseCasesContent = {
         title: "If one of these frictions sounds familiar, let's map your context",
         description: "The next step is not a generic quote, but a clearer understanding of your unique workflow friction.",
         primaryCta: {
-            label: "Send Workflow Brief",
-            href: "/book-a-call#brief"
+            label: "Book a Discovery Call",
+            href: "/book-a-call"
         },
         secondaryCta: {
-            label: "Book Discovery Call",
-            href: "/book-a-call"
+            label: "Send Workflow Brief",
+            href: "/contact"
         },
         helperNotes: [
             "This is a scoped service process.",

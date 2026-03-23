@@ -29,7 +29,7 @@ export function TRScenariosHeroBlock() {
 
     return (
         <SectionWrapper className="bg-white border-b border-neutral-100 overflow-hidden">
-            <ContentContainer className="py-20 md:py-32 lg:py-40">
+            <ContentContainer className="py-16 md:py-24 lg:py-32">
                 <div className="max-w-4xl mx-auto text-center relative">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-neutral-50 rounded-full blur-[120px] -z-10" />
 
@@ -78,7 +78,7 @@ export function TRScenariosWhyScenariosMatterBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/40">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whyScenariosMatter.title}
                     description={whyScenariosMatter.description}
@@ -128,7 +128,7 @@ export function TRScenariosScenarioCategoriesBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-12 md:py-16">
+            <ContentContainer className="py-8 md:py-12">
                 <SectionHeader
                     title="Sektörlere Göre Örnek Senaryolar"
                     description="Operasyonel süreçlerinizi somutlaştırmak için iş kolunuza en yakın kategoriyi seçerek örnekleri inceleyebilirsiniz."
@@ -190,7 +190,7 @@ export function TRScenariosFeaturedScenariosBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/30 border-t border-neutral-100">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={featuredScenarios.title}
                     description={featuredScenarios.description}
@@ -311,7 +311,7 @@ export function TRScenariosHowTheseFlowsUsuallyWorkBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={howTheseFlowsWork.title}
                     description={howTheseFlowsWork.description}
@@ -366,7 +366,7 @@ export function TRScenariosWhereCustomizationStartsBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whereCustomizationStarts.title}
                     description={whereCustomizationStarts.description}
@@ -453,7 +453,7 @@ export function TRScenariosFitCheckBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/20">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={fitCheck.title}
                     description={fitCheck.description}
@@ -558,7 +558,7 @@ export function TRScenariosContactCtaBlock() {
 
     return (
         <SectionWrapper className="bg-white border-t border-neutral-100">
-            <ContentContainer className="py-24 md:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <div className="max-w-4xl mx-auto">
                     <CardBase 
                         size="lg" 

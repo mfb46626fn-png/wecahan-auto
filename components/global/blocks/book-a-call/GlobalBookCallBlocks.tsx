@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import { SectionWrapper } from '../../../shared/layout/SectionWrapper';
 import { ContentContainer } from '../../../shared/layout/ContentContainer';
@@ -29,6 +31,50 @@ import {
 const resolveCtaLabel = (cta: any) => typeof cta === 'string' ? cta : cta.label;
 const resolveCtaHref = (cta: any) => typeof cta === 'string' ? '#' : cta.href;
 
+const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+        e.preventDefault();
+        const id = href.substring(1);
+        const element = document.getElementById(id);
+        if (element) {
+            const offset = 80; // Offset for navbar
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = element.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // Update URL hash without jumping
+            window.history.pushState(null, '', href);
+        }
+    }
+};
+
+interface CtaLinkProps {
+    cta: any;
+    className?: string;
+    children: React.ReactNode;
+}
+
+function CtaLink({ cta, className, children }: CtaLinkProps) {
+    const href = resolveCtaHref(cta);
+    const isAnchor = href.startsWith('#');
+
+    return (
+        <Link 
+            href={href} 
+            className={className}
+            onClick={(e) => isAnchor && handleAnchorClick(e, href)}
+        >
+            {children}
+        </Link>
+    );
+}
+
 // --- Blocks ---
 
 // 1. Hero Block
@@ -45,16 +91,16 @@ export function GlobalBookCallHeroBlock({ content, className }: { content: any, 
                     </SectionDescription>
                     
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-                        <Link href={resolveCtaHref(primaryCta)} className="w-full sm:w-auto">
+                        <CtaLink cta={primaryCta} className="w-full sm:w-auto">
                             <PrimaryButton className="w-full min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight shadow-xl shadow-black/5">
                                 {resolveCtaLabel(primaryCta)}
                             </PrimaryButton>
-                        </Link>
-                        <Link href={resolveCtaHref(secondaryCta)} className="w-full sm:w-auto">
+                        </CtaLink>
+                        <CtaLink cta={secondaryCta} className="w-full sm:w-auto">
                             <SecondaryButton className="w-full min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight bg-white border-neutral-200">
                                 {resolveCtaLabel(secondaryCta)}
                             </SecondaryButton>
-                        </Link>
+                        </CtaLink>
                     </div>
 
                     <div className="mt-12 pt-8 md:mt-16 md:pt-12 border-t border-neutral-100 grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -246,7 +292,11 @@ export function GlobalBookCallComparisonBlock({ content, className }: { content:
                                 </div>
                             ))}
                         </div>
-                        <PrimaryButton className="w-full !py-4 font-bold uppercase tracking-tight">Schedule Call</PrimaryButton>
+                        <CtaLink cta={call.cta || '#scheduling'} className="w-full">
+                            <PrimaryButton className="w-full !py-4 font-bold uppercase tracking-tight">
+                                {resolveCtaLabel(call.cta || 'Schedule Call')}
+                            </PrimaryButton>
+                        </CtaLink>
                     </CardBase>
 
                     {/* Brief Card */}
@@ -265,7 +315,11 @@ export function GlobalBookCallComparisonBlock({ content, className }: { content:
                                 </div>
                             ))}
                         </div>
-                        <SecondaryButton className="w-full !py-4 font-bold uppercase tracking-tight bg-white border-neutral-200">Send Brief</SecondaryButton>
+                        <CtaLink cta={brief.cta || '/contact'} className="w-full">
+                            <SecondaryButton className="w-full !py-4 font-bold uppercase tracking-tight bg-white border-neutral-200">
+                                {resolveCtaLabel(brief.cta || 'Send Brief')}
+                            </SecondaryButton>
+                        </CtaLink>
                     </CardBase>
                 </div>
             </ContentContainer>
@@ -276,19 +330,61 @@ export function GlobalBookCallComparisonBlock({ content, className }: { content:
 // 8. Scheduling Block
 export function GlobalBookCallSchedulingBlock({ content, className }: { content: any, className?: string }) {
     const { title, description, qualificationNote, helperItems } = content;
+
+    React.useEffect(() => {
+        (function (C, A, L) {
+            let p = function (a: any, ar: any) { a.q.push(ar); };
+            let d = C.document;
+            (C as any).Cal = (C as any).Cal || function () {
+                let cal = (C as any).Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api: any = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = api;
+                        p(api, ar);
+                        return api;
+                    }
+                    p(cal, ar);
+                    return cal;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        const Cal = (window as any).Cal;
+        if (Cal) {
+            Cal("init", { origin: "https://cal.com" });
+            Cal("inline", {
+                elementOrSelector: "#cal-inline",
+                calLink: "wecahan/15min", // Updated branded slug
+                layout: "month_view"
+            });
+            Cal("ui", { 
+                styles: { branding: { brandColor: "#000000" } }, 
+                hideEventTypeDetails: false, 
+                layout: "month_view" 
+            });
+        }
+    }, []);
+
     return (
         <SectionWrapper className={`bg-neutral-50/30 ${className}`}>
             <ContentContainer className="py-12 md:py-24 lg:py-32">
                 <div id="scheduling" className="scroll-mt-24">
                     <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-16 lg:mb-24" />
                     <div className="grid lg:grid-cols-[1fr_0.4fr] gap-12 lg:items-start max-w-6xl mx-auto">
-                        {/* Embed Placeholder Slot */}
-                        <div className="w-full min-h-[600px] bg-white border border-neutral-100 rounded-[2.5rem] shadow-sm flex items-center justify-center relative overflow-hidden">
-                            <div className="text-neutral-300 text-center p-12">
-                                <Calendar size={48} className="mx-auto mb-6 opacity-20" />
-                                <p className="text-sm font-semibold italic">Scheduler Embed Surface</p>
-                                <p className="text-xs mt-2 opacity-50">(TidyCal / Calendly Slot)</p>
-                            </div>
+                        {/* Embed Slot */}
+                        <div className="w-full min-h-[600px] bg-white border border-neutral-100 rounded-[2.5rem] shadow-sm relative overflow-hidden">
+                            <div id="cal-inline" className="w-full h-full min-h-[600px]" />
                         </div>
 
                         {/* Helper Notes */}
@@ -337,18 +433,18 @@ export function GlobalBookCallSecondaryCtaBlock({ content, className }: { conten
                         </SectionDescription>
                         
                         <div className="flex flex-col items-center gap-10">
-                            <Link href={resolveCtaHref(primaryCta)}>
+                            <CtaLink cta={primaryCta}>
                                 <PrimaryButton className="w-full sm:w-auto min-w-[240px] !py-4 font-bold uppercase tracking-tight shadow-lg shadow-black/5">
                                     {resolveCtaLabel(primaryCta)}
                                 </PrimaryButton>
-                            </Link>
+                            </CtaLink>
                             
                             <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 pt-8 md:pt-10 border-t border-neutral-200/60 w-full max-w-2xl mx-auto">
                                 {secondaryLinks.map((link: any, idx: number) => (
-                                    <Link key={idx} href={link.href} className="group flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-neutral-400 hover:text-neutral-900 transition-colors">
+                                    <CtaLink key={idx} cta={link} className="group flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-neutral-400 hover:text-neutral-900 transition-colors">
                                         {link.label}
                                         <ArrowRight size={14} className="text-neutral-200 group-hover:text-neutral-900 group-hover:translate-x-0.5 transition-all" />
-                                    </Link>
+                                    </CtaLink>
                                 ))}
                             </div>
                         </div>

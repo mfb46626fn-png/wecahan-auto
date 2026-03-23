@@ -44,17 +44,17 @@ export function GlobalPricingHeroBlock({ content, className }: { content: any, c
     const { eyebrow, title, description, primaryCta, secondaryCta, helperBullets } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="pt-16 pb-12 md:pt-32 md:pb-24 lg:pt-32 lg:pb-32">
-                <div className="max-w-4xl">
+            <ContentContainer className="pt-12 pb-8 md:pt-24 md:pb-16 lg:pt-20 lg:pb-20">
+                <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
                     <SectionEyebrow className="mb-4 text-neutral-400">{eyebrow}</SectionEyebrow>
-                    <SectionTitle size="lg" className="mb-8 tracking-tight leading-[1.1] max-w-3xl">
+                    <SectionTitle size="lg" className="mb-8 tracking-tight leading-[1.1] max-w-3xl mx-auto">
                         {title}
                     </SectionTitle>
-                    <SectionDescription className="mb-12 text-neutral-500 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    <SectionDescription className="mb-12 text-neutral-500 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
                         {description}
                     </SectionDescription>
                     
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-10 md:mb-12">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 md:mb-12">
                         <Link href={resolveCtaHref(primaryCta)} className="w-full sm:w-auto">
                             <PrimaryButton className="w-full sm:w-auto min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight shadow-xl shadow-black/5">
                                 {resolveCtaLabel(primaryCta)}
@@ -68,7 +68,7 @@ export function GlobalPricingHeroBlock({ content, className }: { content: any, c
                     </div>
 
                     {helperBullets && (
-                        <div className="flex flex-wrap gap-x-8 gap-y-4 pt-8 md:pt-10 border-t border-neutral-100">
+                        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 pt-8 md:pt-10 border-t border-neutral-100 w-full">
                             {helperBullets.map((bullet: string, idx: number) => (
                                 <div key={idx} className="flex items-center gap-2">
                                     <div className="h-1 w-1 rounded-full bg-neutral-300" />
@@ -88,7 +88,7 @@ export function GlobalPricingModelOverviewBlock({ content, className }: { conten
     const { title, description, layers } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/50 ${className}`}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="left" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-6 md:grid-cols-3">
                     {layers.map((layer: any, idx: number) => (
@@ -116,7 +116,7 @@ export function GlobalPricingAnalysisBlock({ content, className }: { content: an
     const { title, range, description, includes, excludes, factors, note } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <div className="grid gap-12 md:gap-16 lg:grid-cols-2 lg:items-center">
                     <div>
                         <SectionEyebrow className="mb-4 text-neutral-400">Layer 01</SectionEyebrow>
@@ -181,7 +181,7 @@ export function GlobalPricingSetupBandsBlock({ content, className }: { content: 
     const { title, description, bands } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/20 ${className}`}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-8 md:grid-cols-3 max-w-6xl mx-auto">
                     {bands.map((band: any, idx: number) => (
@@ -221,7 +221,7 @@ export function GlobalPricingMaintenanceBandsBlock({ content, className }: { con
     const { title, description, bands, footerNote } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-8 md:grid-cols-3 max-w-6xl mx-auto">
                     {bands.map((band: any, idx: number) => (
@@ -268,7 +268,7 @@ export function GlobalPricingAdditionalDevelopmentBlock({ content, className }: 
     return (
         <SectionWrapper className={`bg-neutral-900 text-white overflow-hidden relative ${className}`}>
             <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-gradient-to-tl from-neutral-800/20 to-transparent pointer-events-none" />
-            <ContentContainer className="py-16 md:py-24 lg:py-32 relative z-10">
+            <ContentContainer className="py-12 md:py-16 relative z-10">
                 <div className="grid gap-10 md:gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                     <div>
                         <SectionEyebrow className="mb-4 text-neutral-500">Service Boundary</SectionEyebrow>
@@ -324,7 +324,7 @@ export function GlobalPricingFactorsBlock({ content, className }: { content: any
     const { title, description, factors } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {factors.map((factor: any, idx: number) => (
@@ -352,7 +352,7 @@ export function GlobalPricingScopeComparisonsBlock({ content, className }: { con
     const { title, description, examples } = content;
     return (
         <SectionWrapper className={`bg-neutral-50/50 ${className}`}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} description={description} align="center" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-10 md:gap-20 max-w-5xl mx-auto">
                     {examples.map((example: any, idx: number) => (
@@ -388,7 +388,7 @@ export function GlobalPricingFaqBlock({ content, className }: { content: any, cl
     const { title, items } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <SectionHeader title={title} align="center" className="mb-10 md:mb-16 lg:mb-20" />
                 <div className="grid gap-6 md:grid-cols-2 max-w-6xl mx-auto">
                     {items.map((item: any, idx: number) => (
@@ -412,7 +412,7 @@ export function GlobalPricingFinalCtaBlock({ content, className }: { content: an
     const { title, description, primaryCta, secondaryCta, secondaryLinks, expectationNote } = content;
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-12 md:py-24 lg:py-32">
+            <ContentContainer className="py-16 md:py-20">
                 <CardBase className="p-10 md:p-20 lg:p-24 bg-neutral-900 rounded-[4rem] text-center max-w-5xl mx-auto border-none shadow-2xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
                     <div className="relative z-10">
@@ -424,12 +424,12 @@ export function GlobalPricingFinalCtaBlock({ content, className }: { content: an
                         <div className="flex flex-col items-center gap-12">
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
                                 <Link href={resolveCtaHref(primaryCta)} className="w-full sm:w-auto">
-                                    <PrimaryButton className="w-full sm:w-auto min-w-[260px] !py-5 font-bold uppercase tracking-tight bg-white text-neutral-900 hover:bg-neutral-200">
+                                    <PrimaryButton className="w-full sm:w-auto min-w-[260px] !py-5 font-black uppercase tracking-widest text-xs !bg-white !text-neutral-900 hover:!bg-neutral-100 transition-all duration-300 shadow-xl shadow-white/5">
                                         {resolveCtaLabel(primaryCta)}
                                     </PrimaryButton>
                                 </Link>
                                 <Link href={resolveCtaHref(secondaryCta)} className="w-full sm:w-auto">
-                                    <SecondaryButton className="w-full sm:w-auto min-w-[260px] !py-5 font-bold uppercase tracking-tight border-neutral-800 text-white hover:bg-white/5">
+                                    <SecondaryButton className="w-full sm:w-auto min-w-[260px] !py-5 font-black uppercase tracking-widest text-xs !bg-transparent !border-white/20 !text-white hover:!bg-white/5 transition-all duration-300">
                                         {resolveCtaLabel(secondaryCta)}
                                     </SecondaryButton>
                                 </Link>

@@ -74,7 +74,7 @@ export function HeroBlockGlobal({ content, className }: HeroBlockGlobalProps) {
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="flex flex-col items-center text-center py-8 md:py-16 lg:py-20">
+            <ContentContainer className="flex flex-col items-center text-center py-8 md:py-12 lg:py-16">
                 {eyebrow && (
                     <SectionEyebrow className="mb-4">
                         {eyebrow}
@@ -163,7 +163,7 @@ export function GlobalServicesBlock({ content, frictionsContent, className }: Gl
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-6 md:py-12">
+            <ContentContainer className="py-4 md:py-8">
                 {/* 1. Core Operational Frictions Section */}
                 {frictions && (
                     <div className="mb-10 md:mb-16 lg:mb-24">
@@ -196,7 +196,7 @@ export function GlobalServicesBlock({ content, frictionsContent, className }: Gl
                 )}
 
                 {/* 2. Service Pillars Section */}
-                <div className="border-t border-neutral-100 pt-10 md:pt-16 lg:pt-20 text-center">
+                <div className="border-t border-neutral-100 pt-8 md:pt-12 lg:pt-16 text-center">
                     <SectionHeader
                         align="center"
                         eyebrow={services.eyebrow}
@@ -273,7 +273,7 @@ export function GlobalWorkflowBlock({ content, benefitsContent, className }: Glo
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-8 md:py-16 border-t border-neutral-100 bg-neutral-50/50">
+            <ContentContainer className="py-8 md:py-12 border-t border-neutral-100 bg-neutral-50/50">
                 
                 {/* 1. Why This Model Works Section */}
                 {benefits && (
@@ -307,7 +307,7 @@ export function GlobalWorkflowBlock({ content, benefitsContent, className }: Glo
                 )}
 
                 {/* 2. How We Work Section */}
-                <div className="pt-10 md:pt-16 lg:pt-20 border-t border-neutral-200/60">
+                <div className="pt-8 md:pt-12 lg:pt-16 border-t border-neutral-200/60">
                     <SectionHeader
                         align="center"
                         eyebrow={workflow.eyebrow}
@@ -447,16 +447,21 @@ export function GlobalBriefFormBlock({
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
                     siteFamily: "global",
+                    formName: "home_brief",
+                    sourceUrl: window.location.href,
                     fullName: values.fullName,
                     workEmail: values.workEmail,
                     company: values.company,
+                    phone: "",
+                    country: "",
+                    sector: "",
                     inquiryType: values.inquiryType,
                     message: values.message,
                     consent: values.consent,
@@ -506,7 +511,7 @@ export function GlobalBriefFormBlock({
 
     return (
         <SectionWrapper>
-            <ContentContainer className="py-10 md:py-24">
+            <ContentContainer className="py-10 md:py-16">
                 <div className="grid gap-8 md:gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
                     <div className="space-y-10 md:space-y-12">
                         <SectionHeader
@@ -777,7 +782,7 @@ export function GlobalFinalCtaBlock({ content, className }: GlobalFinalCtaBlockP
 
     return (
         <SectionWrapper className={className}>
-            <ContentContainer className="py-10 md:py-24">
+            <ContentContainer className="py-10 md:py-16">
                 <div className="relative overflow-hidden flex flex-col p-5 md:p-16 bg-[#0A0A0A] border border-white/10 shadow-3xl rounded-[2.5rem]">
                     {/* Decorative Gradient Overlay */}
                     <div className="absolute top-0 right-0 -mr-20 -mt-20 h-96 w-96 rounded-full bg-white/[0.03] blur-[100px] pointer-events-none" />

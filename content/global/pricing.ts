@@ -116,8 +116,8 @@ export const globalPricingContent: GlobalPricingContent = {
         eyebrow: 'Investment Model',
         title: 'Pricing follows workflow scope, not generic labels',
         description: 'Our model is built for structured B2B automation services. Investment is determined by workflow depth, implementation complexity, and ongoing maintenance intensity.',
-        primaryCta: 'Book a Discovery Call',
-        secondaryCta: 'Send Workflow Brief',
+        primaryCta: { label: 'Book a Discovery Call', href: '/book-a-call' },
+        secondaryCta: { label: 'Send Workflow Brief', href: '/contact' },
         helperBullets: ['No SaaS subscription gimmicks', 'Sustainable scope-based structure', 'Transparent implementation bands'],
     },
     modelOverview: {
@@ -347,8 +347,8 @@ export const globalPricingContent: GlobalPricingContent = {
     cta: {
         title: 'The next step is context, not guesswork',
         description: 'Pricing ranges create clarity, but final scope relies on your true operational context. The most sensible next step is to shared your friction areas.',
-        primaryCta: 'Book a Discovery Call',
-        secondaryCta: 'Send Workflow Brief',
+        primaryCta: { label: 'Book a Discovery Call', href: '/book-a-call' },
+        secondaryCta: { label: 'Send Workflow Brief', href: '/contact' },
         secondaryLinks: [
             { label: 'View Accounting Firms', href: '/accounting-firms' },
             { label: 'View Services', href: '/services' },

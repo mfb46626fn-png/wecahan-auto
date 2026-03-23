@@ -44,7 +44,7 @@ export function TRAccountingHeroBlock() {
 
     return (
         <SectionWrapper className="overflow-hidden bg-neutral-50/70 border-b border-neutral-100">
-            <ContentContainer className="py-16 md:py-24 lg:py-32">
+            <ContentContainer className="py-8 md:py-16 lg:py-20">
                 <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                     <div className="flex flex-col items-start text-left">
                         {hero.eyebrow && (
@@ -160,7 +160,7 @@ export function TRAccountingCommonWorkflowProblemsBlock() {
 
     return (
         <SectionWrapper className="bg-white border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={commonWorkflowProblems.title}
                     description={commonWorkflowProblems.description}
@@ -206,7 +206,7 @@ export function TRAccountingWhatWeHelpImproveBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/30 border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={whatWeHelpImprove.title}
                     description={whatWeHelpImprove.description}
@@ -264,7 +264,7 @@ export function TRAccountingFlagshipOfficePackageBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={flagshipOfficePackage.title}
                     description={flagshipOfficePackage.description}
@@ -344,7 +344,7 @@ export function TRAccountingSolutionModulesBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/70 border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={solutionModules.title}
                     description={solutionModules.description}
@@ -406,7 +406,7 @@ export function TRAccountingSetupLevelsBlock() {
 
     return (
         <SectionWrapper className="bg-white border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={setupLevels.title}
                     description={setupLevels.description}
@@ -488,7 +488,7 @@ export function TRAccountingMaintenanceLevelsBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50 border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={maintenanceLevels.title}
                     description={maintenanceLevels.description}
@@ -596,7 +596,7 @@ export function TRAccountingIncludedScopeBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={includedScope.title}
                     description={includedScope.description}
@@ -693,7 +693,7 @@ export function TRAccountingNotIncludedBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/50 border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={notIncluded.title}
                     description={notIncluded.description}
@@ -758,7 +758,7 @@ export function TRAccountingExampleWorkflowBlock() {
 
     return (
         <SectionWrapper className="bg-white border-b border-neutral-100">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={exampleWorkflow.title}
                     description={exampleWorkflow.description}
@@ -841,7 +841,7 @@ export function TRAccountingPricingLogicBlock() {
 
     return (
         <SectionWrapper className="bg-white">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={pricingLogic.title}
                     description={pricingLogic.description}
@@ -922,7 +922,7 @@ export function TRAccountingFitCheckBlock() {
 
     return (
         <SectionWrapper className="bg-neutral-50/30" id="fitness-check">
-            <ContentContainer className="py-20 md:py-28">
+            <ContentContainer className="py-12 md:py-16">
                 <SectionHeader
                     title={fitCheck.title}
                     description={fitCheck.description}
@@ -1089,12 +1089,17 @@ export function TRAccountingContactCtaBlock() {
         }
 
         try {
-            const response = await fetch("/api/brief", {
+            const response = await fetch("/api/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     siteFamily: "tr",
-                    ...values
+                    formName: "accounting_brief",
+                    sourceUrl: window.location.href,
+                    ...values,
+                    phone: "",
+                    country: "",
+                    sector: "accounting",
                 }),
             });
 
@@ -1124,7 +1129,7 @@ export function TRAccountingContactCtaBlock() {
     return (
         <div id="brief-form" className="scroll-mt-20">
             <SectionWrapper className="bg-white border-t border-neutral-100">
-                <ContentContainer className="py-24 md:py-32">
+                <ContentContainer className="py-12 md:py-16">
                     <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-start max-w-6xl mx-auto">
                         <div className="flex flex-col">
                             <SectionHeader 

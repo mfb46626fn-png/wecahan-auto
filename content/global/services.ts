@@ -84,8 +84,8 @@ export const globalServicesContent: GlobalServicesContent = {
         eyebrow: 'Service Map',
         title: 'Workflow-driven operational automation services',
         description: 'Our primary focus is building structured systems for accounting firms. We also apply the same implementation discipline to selected operational workflows with similar administrative friction.',
-        primaryCta: 'Book a Discovery Call',
-        secondaryCta: 'Send Workflow Brief',
+        primaryCta: { label: 'Book a Discovery Call', href: '/book-a-call' },
+        secondaryCta: { label: 'Send Workflow Brief', href: '/contact' },
         bridgeCta: { label: 'View Accounting Firms', href: '/accounting-firms' },
     },
     pageMeaning: {
@@ -238,8 +238,8 @@ export const globalServicesContent: GlobalServicesContent = {
     cta: {
         title: 'Identify your operational friction before picking a category',
         description: 'The label is less important than the context. A discovery call or a workflow brief is the most sensible way to map the true service fit for your firm.',
-        primaryCta: 'Book a Discovery Call',
-        secondaryCta: 'Send Workflow Brief',
+        primaryCta: { label: 'Book a Discovery Call', href: '/book-a-call' },
+        secondaryCta: { label: 'Send Workflow Brief', href: '/contact' },
         secondaryLinks: [
             { label: 'View Accounting Firms', href: '/accounting-firms' },
             { label: 'View Use Cases', href: '/use-cases' },
