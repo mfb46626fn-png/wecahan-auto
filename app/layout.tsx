@@ -3,7 +3,9 @@ import { Suspense, type ReactNode } from 'react'
 import { headers, cookies } from 'next/headers'
 import { detectSiteFamily } from '../lib/site/detect-site-family'
 import { getGAId } from '../lib/analytics/ga4'
+import { getClarityId } from '../lib/analytics/clarity'
 import GoogleAnalytics from '../components/analytics/GoogleAnalytics'
+import MicrosoftClarity from '../components/analytics/MicrosoftClarity'
 
 function normalizeHostname(value: string | null | undefined): string {
     if (!value) return '';
@@ -21,6 +23,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     
     const siteFamily = detectSiteFamily(hostname);
     const gaId = getGAId(siteFamily);
+    const clarityId = getClarityId(siteFamily);
     
     // Determine language
     let lang = 'en';
@@ -36,6 +39,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <body>
                 <Suspense fallback={null}>
                     {gaId && <GoogleAnalytics gaId={gaId} />}
+                    {clarityId && <MicrosoftClarity clarityId={clarityId} />}
                 </Suspense>
                 {children}
             </body>
