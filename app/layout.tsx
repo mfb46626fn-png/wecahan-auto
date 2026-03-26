@@ -1,7 +1,9 @@
 import './globals.css'
-import type { ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { headers, cookies } from 'next/headers'
 import { detectSiteFamily } from '../lib/site/detect-site-family'
+import { getGAId } from '../lib/analytics/ga4'
+import GoogleAnalytics from '../components/analytics/GoogleAnalytics'
 
 function normalizeHostname(value: string | null | undefined): string {
     if (!value) return '';
@@ -18,6 +20,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     const hostname = normalizeHostname(forwardedHost ?? host);
     
     const siteFamily = detectSiteFamily(hostname);
+    const gaId = getGAId(siteFamily);
     
     // Determine language
     let lang = 'en';
@@ -30,7 +33,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
     return (
         <html lang={lang}>
-            <body>{children}</body>
+            <body>
+                <Suspense fallback={null}>
+                    {gaId && <GoogleAnalytics gaId={gaId} />}
+                </Suspense>
+                {children}
+            </body>
         </html>
     )
 }
