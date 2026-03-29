@@ -20,6 +20,7 @@ import { TextInput } from "../../../shared/forms/TextInput";
 import { trPricingContent } from '../../../../content/tr/pricing';
 import { trInquiryOptions } from "../../../../lib/brief/inquiry-options";
 import { trBriefPlaceholders } from "../../../../lib/brief/placeholders";
+import { trackEvent } from '../../../../lib/analytics/ga4';
 
 // --- Helpers ---
 const resolveCtaLabel = (cta: string | { label: string; href: string }) => {
@@ -917,6 +918,9 @@ export function TRPricingContactCtaBlock() {
             }
 
             setSubmitSuccess("Briefiniz başarıyla gönderildi.");
+            trackEvent('submit_contact_form', {
+                form_name: 'pricing_brief_tr'
+            });
             setValues(INITIAL_VALUES);
         } catch {
             setSubmitError("Bir şeyler ters gitti.");
@@ -925,7 +929,7 @@ export function TRPricingContactCtaBlock() {
         }
     }
 
-    const whatsappHref = resolveCtaHref(finalCta.secondaryCta, 'https://wa.me/');
+    const whatsappHref = resolveCtaHref(finalCta.secondaryCta, 'https://wa.me/905451203152');
 
     return (
         <div id="brief-form">
@@ -946,7 +950,12 @@ export function TRPricingContactCtaBlock() {
                             </div>
                             <div className="pt-8 border-t border-neutral-100">
                                 <p className="text-sm font-bold text-neutral-900 mb-4">Hızlı temas mı istiyorsunuz?</p>
-                                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                                <a 
+                                    href={whatsappHref} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    onClick={() => trackEvent('click_whatsapp')}
+                                >
                                     <PrimaryButton className="bg-[#25D366] hover:bg-[#20ba59] border-none text-white !px-10">
                                         {resolveCtaLabel(finalCta.secondaryCta)}
                                     </PrimaryButton>

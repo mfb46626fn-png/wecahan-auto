@@ -117,7 +117,7 @@ export const trContactContent: TrContactContent = {
         title: 'Sürecinizi Anlatın, Uygun Yapıyı Birlikte Kuralım',
         description: 'Uzun dokümanlar veya karmaşık analiz süreçleriyle vakit kaybetmeyin. Mevcut durumunuzu kısa bir özetle paylaşın, operasyonel olarak en verimli başlangıç noktasını sizin için belirleyelim.',
         primaryCta: 'Değerlendirme Formunu Aç',
-        secondaryCta: { label: 'WhatsApp ile Konuş', href: 'https://wa.me/905322521124' },
+        secondaryCta: { label: 'WhatsApp ile Konuş', href: 'https://wa.me/905451203152' },
         helperText: 'İlk analizde herhangi bir teknik hazırlık gerekmez.',
     },
     contactOptionsOverview: {
@@ -136,7 +136,7 @@ export const trContactContent: TrContactContent = {
                 title: 'WhatsApp Hattı',
                 description: 'Hızlıca bir soru sormak veya ilk temas için süreci başlatmak isteyenler için.',
                 bestFor: 'Pratik bilgi akışı ve sıcak iletişim için.',
-                cta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905322521124' },
+                cta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905451203152' },
             },
             {
                 id: 'email',
@@ -258,7 +258,7 @@ export const trContactContent: TrContactContent = {
         title: 'Operasyonunuzu Rayına Sokmaya Hazır Mısınız?',
         description: 'Karmaşadan kurtulup otonom bir yapıya geçmek için ilk adımı atın. Sizin için en uygun başlangıç yolunu birlikte bulalım.',
         primaryCta: 'Değerlendirme Formuna Dön',
-        secondaryCta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905322521124' },
+        secondaryCta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905451203152' },
         helperText: 'Türkiye geneli profesyonel otomasyon ve operasyon analizi desteği.',
     },
 };

@@ -32,6 +32,7 @@ import {
     LayoutDashboard,
     ClipboardList
 } from 'lucide-react';
+import { trackEvent } from '../../../../lib/analytics/ga4';
 
 // --- Helpers ---
 const resolveCtaLabel = (cta: any) => typeof cta === 'string' ? cta : cta.label;
@@ -60,7 +61,11 @@ export function GlobalPricingHeroBlock({ content, className }: { content: any, c
                                 {resolveCtaLabel(primaryCta)}
                             </PrimaryButton>
                         </Link>
-                        <Link href={resolveCtaHref(secondaryCta)} className="w-full sm:w-auto">
+                        <Link 
+                            href={resolveCtaHref(secondaryCta)} 
+                            className="w-full sm:w-auto"
+                            onClick={() => trackEvent('click_book_call')}
+                        >
                             <SecondaryButton className="w-full sm:w-auto min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight bg-white border-neutral-200">
                                 {resolveCtaLabel(secondaryCta)}
                             </SecondaryButton>
@@ -423,7 +428,11 @@ export function GlobalPricingFinalCtaBlock({ content, className }: { content: an
                         
                         <div className="flex flex-col items-center gap-12">
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-                                <Link href={resolveCtaHref(primaryCta)} className="w-full sm:w-auto">
+                                <Link 
+                                    href={resolveCtaHref(primaryCta)} 
+                                    className="w-full sm:w-auto"
+                                    onClick={() => trackEvent('click_book_call')}
+                                >
                                     <PrimaryButton className="w-full sm:w-auto min-w-[260px] !py-5 font-black uppercase tracking-widest text-xs !bg-white !text-neutral-900 hover:!bg-neutral-100 transition-all duration-300 shadow-xl shadow-white/5">
                                         {resolveCtaLabel(primaryCta)}
                                     </PrimaryButton>

@@ -14,6 +14,7 @@ import { SelectInput } from '../../../shared/forms/SelectInput';
 import { TextArea } from '../../../shared/forms/TextArea';
 import { CheckboxField } from '../../../shared/forms/CheckboxField';
 import { trContactContent, CtaConfig } from '../../../../content/tr/contact';
+import { trackEvent } from '../../../../lib/analytics/ga4';
 
 // --- Helpers ---
 const resolveCtaLabel = (cta: CtaConfig) => {
@@ -54,7 +55,13 @@ export function TRContactHeroBlock() {
                                 {resolveCtaLabel(hero.primaryCta)}
                             </PrimaryButton>
                         </a>
-                        <a href={resolveCtaHref(hero.secondaryCta, 'https://wa.me/')} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                        <a 
+                            href={resolveCtaHref(hero.secondaryCta, 'https://wa.me/905451203152')} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="w-full sm:w-auto"
+                            onClick={() => trackEvent('click_whatsapp')}
+                        >
                             <SecondaryButton className="w-full sm:w-auto !px-12 !py-4.5 bg-white border-neutral-200 font-bold text-sm tracking-tight">
                                 {resolveCtaLabel(hero.secondaryCta)}
                             </SecondaryButton>
@@ -165,6 +172,11 @@ export function TRContactOptionsOverviewBlock() {
                                 href={typeof option.cta === 'string' ? (option.id === 'form' ? '#form' : '#') : option.cta.href}
                                 className="absolute inset-0 z-20"
                                 aria-label={resolveCtaLabel(option.cta)}
+                                onClick={() => {
+                                    if (option.id === 'whatsapp') {
+                                        trackEvent('click_whatsapp');
+                                    }
+                                }}
                             />
                         </CardBase>
                     ))}
@@ -292,6 +304,9 @@ export function TRContactMainContactFormBlock() {
             }
 
             setSubmitSuccess(mainContactForm.successMessage);
+            trackEvent('submit_contact_form', {
+                form_name: 'contact_form_tr'
+            });
             setValues(INITIAL_VALUES);
             formRef.current?.reset();
         } catch (error) {
@@ -705,10 +720,11 @@ export function TRContactContactCtaBlock() {
                                     </PrimaryButton>
                                 </a>
                                 <a
-                                    href={resolveCtaHref(contactCta.secondaryCta, 'https://wa.me/')}
+                                    href={resolveCtaHref(contactCta.secondaryCta, 'https://wa.me/905451203152')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full sm:w-auto"
+                                    onClick={() => trackEvent('click_whatsapp')}
                                 >
                                     <SecondaryButton className="w-full sm:w-auto !px-12 !py-4.5 !bg-transparent !text-white !border-white/20 hover:!bg-white/5 text-sm font-bold tracking-tight">
                                         {resolveCtaLabel(contactCta.secondaryCta)}

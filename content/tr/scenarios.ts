@@ -355,7 +355,7 @@ export const trScenariosContent: TrScenariosContent = {
         title: 'Süreciniz Bu Senaryolardan Birine Benziyor mu?',
         description: 'Eğer "bizim de tam olarak buna benzer bir tıkanıklığımız var" diyorsanız, birlikte analiz edelim.',
         primaryCta: { label: 'Kısa Değerlendirme Al', href: '/iletisim' },
-        secondaryCta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905322521124' },
+        secondaryCta: { label: 'WhatsApp ile Yaz', href: 'https://wa.me/905451203152' },
         helperText: 'İlk analizde herhangi bir teknik hazırlık gerekmez.',
     },
 };

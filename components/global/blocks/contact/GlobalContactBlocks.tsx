@@ -9,6 +9,7 @@ import { BodyText } from '../../../shared/typography/BodyText';
 import { CardBase } from '../../../shared/ui/CardBase';
 import { PrimaryButton } from '../../../shared/ui/PrimaryButton';
 import { CheckCircle2, XCircle, ArrowRight, Mail, PhoneCall, FileText, ChevronDown } from 'lucide-react';
+import { trackEvent } from '../../../../lib/analytics/ga4';
 
 // --- Types ---
 
@@ -121,6 +122,7 @@ export function GlobalContactHeroBlock({ content, className }: { content: HeroCo
                         <Link 
                             href={content.secondaryCta.href}
                             className="text-sm font-bold uppercase tracking-widest text-neutral-500 transition-colors hover:text-neutral-900"
+                            onClick={() => trackEvent('click_book_call')}
                         >
                             {content.secondaryCta.label}
                         </Link>
@@ -187,6 +189,11 @@ export function GlobalContactPathsBlock({ content, className }: { content: Paths
                                     <Link 
                                         href={item.cta.href}
                                         className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] transition-all hover:gap-3 ${isPrimary ? 'text-neutral-900' : 'text-neutral-500 hover:text-neutral-900'}`}
+                                        onClick={() => {
+                                            if (item.title === 'Discovery Call') {
+                                                trackEvent('click_book_call');
+                                            }
+                                        }}
                                     >
                                         {item.cta.label}
                                         <ArrowRight size={14} />
@@ -288,6 +295,9 @@ export function GlobalWorkflowBriefForm({ content }: { content: any }) {
             const data = await response.json();
             setResult({ ok: data.ok, message: data.message });
             if (data.ok) {
+                trackEvent('submit_contact_form', {
+                    form_name: 'workflow_brief_global'
+                });
                 setValues({
                     fullName: '',
                     company: '',
@@ -587,7 +597,7 @@ export function GlobalContactSecondaryCtaBlock({ content, className }: { content
                         
                         <div className="flex flex-col items-center justify-center gap-8">
                             <Link href={content.primaryCta.href} className="w-full sm:w-auto">
-                                <PrimaryButton className="w-full sm:w-auto px-10">
+                                <PrimaryButton className="w-full sm:w-auto px-10" onClick={() => trackEvent('click_book_call')}>
                                     {content.primaryCta.label}
                                 </PrimaryButton>
                             </Link>

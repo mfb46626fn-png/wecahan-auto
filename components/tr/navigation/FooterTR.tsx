@@ -87,7 +87,7 @@ export function FooterTR({ className }: FooterTRProps) {
                             </li>
                             <li>
                                 <a 
-                                    href="https://wa.me/" 
+                                    href="https://wa.me/905451203152" 
                                     target="_blank" 
                                     rel="noopener noreferrer"
                                     className="text-sm font-semibold text-gray-600 transition-colors hover:text-gray-900"

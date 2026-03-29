@@ -39,7 +39,7 @@ const resolveCta = (cta: CtaConfig, defaultHref: string) => {
 export function TRAccountingHeroBlock() {
     const { hero, flagshipOfficePackage } = trAccountingContent;
 
-    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905000000000');
+    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905451203152');
     const secondaryCta = resolveCta(hero.secondaryCta, '#brief-form');
 
     return (
@@ -1123,7 +1123,7 @@ export function TRAccountingContactCtaBlock() {
     }
 
     const primaryCtaLabel = typeof contactCta.primaryCta === 'string' ? contactCta.primaryCta : contactCta.primaryCta.label;
-    const primaryCtaHref = typeof contactCta.primaryCta === 'string' ? 'https://wa.me/905000000000' : contactCta.primaryCta.href;
+    const primaryCtaHref = typeof contactCta.primaryCta === 'string' ? 'https://wa.me/905451203152' : contactCta.primaryCta.href;
     const submitLabel = typeof contactCta.secondaryCta === 'string' ? contactCta.secondaryCta : contactCta.secondaryCta.label;
 
     return (

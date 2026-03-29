@@ -137,7 +137,7 @@ export const trHomeContent: TrHomeContent = {
         title: 'Operasyonunuzu Bir Sonraki Seviyeye Taşıyın',
         description: 'Daha az kaos, daha çok verim. WeCaHan Auto ile sistemli büyüyün.',
         primaryCta: { label: 'Hemen Başlayın', href: '#brief-form' },
-        secondaryCta: { label: 'WhatsApp Hattı', href: 'https://wa.me/905000000000' },
+        secondaryCta: { label: 'WhatsApp Hattı', href: 'https://wa.me/905451203152' },
         helperText: 'Türkiye geneli profesyonel destek.',
     },
 };

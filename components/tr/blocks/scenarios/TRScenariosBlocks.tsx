@@ -585,7 +585,7 @@ export function TRScenariosContactCtaBlock() {
                                     </PrimaryButton>
                                 </a>
                                 <a 
-                                    href={resolveHref(contactCta.secondaryCta, 'https://wa.me/')} 
+                                    href={resolveHref(contactCta.secondaryCta, 'https://wa.me/905451203152')} 
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full sm:w-auto"

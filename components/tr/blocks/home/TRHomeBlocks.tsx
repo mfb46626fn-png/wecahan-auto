@@ -597,7 +597,7 @@ export function TRFinalCtaBlock({ content, className }: TRFinalCtaBlockProps) {
                         </CtaLink>
 
                         {secondaryCta && (
-                            <CtaLink cta={secondaryCta} fallback="https://wa.me/" className="w-full sm:w-auto">
+                            <CtaLink cta={secondaryCta} fallback="https://wa.me/905451203152" className="w-full sm:w-auto">
                                 <SecondaryButton className="w-full sm:w-auto min-w-[200px]">
                                     {resolveCtaLabel(secondaryCta)}
                                 </SecondaryButton>

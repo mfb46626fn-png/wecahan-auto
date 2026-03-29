@@ -39,7 +39,7 @@ const resolveCta = (cta: CtaConfig, defaultHref: string) => {
 export function TRClinicsHeroBlock() {
     const { hero, flagshipPackage } = trClinicsContent;
 
-    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905000000000');
+    const primaryCta = resolveCta(hero.primaryCta, 'https://wa.me/905451203152');
     const secondaryCta = resolveCta(hero.secondaryCta, '#brief-form');
 
     return (
@@ -225,7 +225,7 @@ export function TRClinicsFlagshipPackageBlock() {
     const { flagshipPackage } = trClinicsContent;
 
     const primaryCta = resolveCta(flagshipPackage.primaryCta, '#brief-form');
-    const secondaryCta = resolveCta(flagshipPackage.secondaryCta, 'https://wa.me/905000000000');
+    const secondaryCta = resolveCta(flagshipPackage.secondaryCta, 'https://wa.me/905451203152');
 
     return (
         <SectionWrapper className="bg-white">
@@ -919,7 +919,7 @@ export function TRClinicsContactCtaBlock() {
     }
 
     const primaryCtaLabel = typeof finalCta.primaryCta === 'string' ? finalCta.primaryCta : finalCta.primaryCta.label;
-    const primaryCtaHref = typeof finalCta.primaryCta === 'string' ? 'https://wa.me/' : finalCta.primaryCta.href;
+    const primaryCtaHref = typeof finalCta.primaryCta === 'string' ? 'https://wa.me/905451203152' : finalCta.primaryCta.href;
     const submitLabel = typeof finalCta.secondaryCta === 'string' ? finalCta.secondaryCta : finalCta.secondaryCta.label;
 
     return (

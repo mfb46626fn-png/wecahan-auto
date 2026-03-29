@@ -20,9 +20,17 @@ export function getGAId(siteFamily: SiteFamily): string | undefined {
 /**
  * Helper to track custom GA4 events.
  * Safe to use on the client side.
+ * 
+ * @param eventName - The name of the event (e.g., 'click_whatsapp', 'submit_contact_form')
+ * @param params - Optional event parameters
  */
 export function trackEvent(eventName: string, params?: Record<string, any>) {
     if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', eventName, params);
+        (window as any).gtag('event', eventName, params || {});
+    } else {
+        // Fallback for development if gtag is not available yet
+        if (process.env.NODE_ENV === 'development') {
+            console.log(`[GA4 Event] ${eventName}`, params);
+        }
     }
 }

@@ -105,7 +105,7 @@ export function TrNavbar({ className }: TrNavbarProps) {
                         {/* CTA Area */}
                         <div className="flex items-center gap-3 relative z-10">
                             <div className="hidden lg:block">
-                                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+                                <a href="https://wa.me/905451203152" target="_blank" rel="noopener noreferrer">
                                     <SecondaryButton className="!px-4 !py-2 !text-[12px] font-bold whitespace-nowrap bg-white border-gray-100 uppercase tracking-tight">
                                         WhatsApp
                                     </SecondaryButton>
@@ -199,7 +199,7 @@ export function TrNavbar({ className }: TrNavbarProps) {
                                         transition={{ delay: 0.5 }}
                                         className="space-y-4"
                                     >
-                                        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="block w-full">
+                                        <a href="https://wa.me/905451203152" target="_blank" rel="noopener noreferrer" className="block w-full">
                                             <SecondaryButton className="w-full !py-5 !text-base font-bold bg-white border-gray-100 uppercase tracking-tight">
                                                 WhatsApp
                                             </SecondaryButton>

@@ -4,6 +4,7 @@ import { getHostname } from '../../lib/site/get-hostname';
 import { detectSiteFamily } from '../../lib/site/detect-site-family';
 import { GlobalSiteShell } from '../../components/global/layout/GlobalSiteShell';
 import { globalPricingContent } from '../../content/global/pricing';
+import { EventTracker } from '../../components/analytics/EventTracker';
 
 // Blocks
 import { 
@@ -48,6 +49,7 @@ export default async function PricingPage() {
 
     return (
         <GlobalSiteShell>
+            <EventTracker eventName="view_pricing" params={{ site_family: 'global' }} />
             {/* 1. Hero */}
             <GlobalPricingHeroBlock content={content.hero} />
             

@@ -18,6 +18,7 @@ import {
 import { trPricingContent } from "../../content/tr/pricing";
 import { detectSiteFamily } from "../../lib/site/detect-site-family";
 import { getHostname } from "../../lib/site/get-hostname";
+import { EventTracker } from "../../components/analytics/EventTracker";
 
 export async function generateMetadata(): Promise<Metadata> {
     const hostname = await getHostname();
@@ -44,6 +45,7 @@ export default async function TRPricingPage() {
 
     return (
         <TrSiteShell>
+            <EventTracker eventName="view_pricing" params={{ site_family: 'tr' }} />
             <TRPricingHeroBlock />
             <TRPricingModelOverviewBlock />
             <TRPricingAnalysisBlock />

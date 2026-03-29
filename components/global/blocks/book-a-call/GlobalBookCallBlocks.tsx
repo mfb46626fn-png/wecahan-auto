@@ -12,6 +12,7 @@ import { BodyText } from '../../../shared/typography/BodyText';
 import { PrimaryButton } from '../../../shared/ui/PrimaryButton';
 import { SecondaryButton } from '../../../shared/ui/SecondaryButton';
 import Link from 'next/link';
+import { trackEvent } from '../../../../lib/analytics/ga4';
 import { 
     PhoneCall, 
     FileText, 
@@ -92,7 +93,10 @@ export function GlobalBookCallHeroBlock({ content, className }: { content: any, 
                     
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                         <CtaLink cta={primaryCta} className="w-full sm:w-auto">
-                            <PrimaryButton className="w-full min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight shadow-xl shadow-black/5">
+                            <PrimaryButton 
+                                className="w-full min-w-[220px] !px-8 !py-4 font-bold uppercase tracking-tight shadow-xl shadow-black/5"
+                                onClick={() => trackEvent('click_book_call')}
+                            >
                                 {resolveCtaLabel(primaryCta)}
                             </PrimaryButton>
                         </CtaLink>
