@@ -1,48 +1,37 @@
+import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
+import '@fontsource-variable/sofia-sans/wght.css'
+import '@fontsource-variable/sofia-sans-semi-condensed/wght.css'
 import './globals.css'
-import { Suspense, type ReactNode } from 'react'
-import { headers, cookies } from 'next/headers'
-import { detectSiteFamily } from '../lib/site/detect-site-family'
-import { getGAId } from '../lib/analytics/ga4'
-import { getClarityId } from '../lib/analytics/clarity'
-import GoogleAnalytics from '../components/analytics/GoogleAnalytics'
-import MicrosoftClarity from '../components/analytics/MicrosoftClarity'
+import { Header } from '../components/Header'
+import { Footer } from '../components/Footer'
+import { Analytics } from '../components/Analytics'
+import { SITE_URL } from '../lib/site'
 
-function normalizeHostname(value: string | null | undefined): string {
-    if (!value) return '';
-    const firstValue = value.split(',')[0]?.trim() ?? '';
-    return firstValue.split(':')[0]?.trim()?.toLowerCase() ?? '';
+const baslik = 'We CaHan Auto | Üreticiler için teklif takibi ve katalog sitesi'
+const aciklama =
+  'Sitenizden gelen teklif talepleri tek listeye düşer, 2 saat cevapsız kalırsa size haber gelir. Türkçe, İngilizce ve Arapça katalog sitesi.'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: baslik, template: '%s | We CaHan Auto' },
+  description: aciklama,
+  openGraph: { title: baslik, description: aciklama, url: '/', siteName: 'We CaHan Auto', locale: 'tr_TR', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 }
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-    const headerStore = await headers();
-    const cookieStore = await cookies();
-    
-    const forwardedHost = headerStore.get('x-forwarded-host');
-    const host = headerStore.get('host');
-    const hostname = normalizeHostname(forwardedHost ?? host);
-    
-    const siteFamily = detectSiteFamily(hostname);
-    const gaId = getGAId(siteFamily);
-    const clarityId = getClarityId(siteFamily);
-    
-    // Determine language
-    let lang = 'en';
-    if (siteFamily === 'tr') {
-        lang = 'tr';
-    } else if (siteFamily === 'center') {
-        const localeCookie = cookieStore.get('NEXT_LOCALE')?.value;
-        lang = localeCookie === 'tr' ? 'tr' : 'en';
-    }
+export const viewport: Viewport = { themeColor: '#ffffff' }
 
-    return (
-        <html lang={lang}>
-            <body>
-                <Suspense fallback={null}>
-                    {gaId && <GoogleAnalytics gaId={gaId} />}
-                    {clarityId && <MicrosoftClarity clarityId={clarityId} />}
-                </Suspense>
-                {children}
-            </body>
-        </html>
-    )
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="tr">
+      <body>
+        <a className="atla" href="#icerik">İçeriğe geç</a>
+        <Header />
+        <main id="icerik">{children}</main>
+        <Footer />
+        <Analytics />
+      </body>
+    </html>
+  )
 }

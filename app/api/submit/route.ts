@@ -1,66 +1,59 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server'
+
+const metin = (v: unknown, sinir: number) => (typeof v === 'string' ? v.trim().slice(0, sinir) : '')
 
 export async function POST(request: NextRequest) {
-    try {
-        const body = await request.json();
-        
-        // 1. Basic Validation
-        const requiredFields = ['siteFamily', 'formName', 'fullName', 'workEmail', 'consent'];
-        for (const field of requiredFields) {
-            if (!body[field]) {
-                return NextResponse.json({ ok: false, message: `${field} is required.` }, { status: 400 });
-            }
-        }
+  let body: Record<string, unknown>
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ ok: false, message: 'Geçersiz istek.' }, { status: 400 })
+  }
 
-        // 2. Prepare Payload for n8n/Google Sheets
-        const payload = {
-            timestamp: new Date().toISOString(),
-            siteFamily: body.siteFamily,
-            sourceUrl: body.sourceUrl || request.headers.get('referer') || 'unknown',
-            formName: body.formName,
-            fullName: body.fullName,
-            workEmail: body.workEmail,
-            phone: body.phone || '',
-            company: body.company || '',
-            country: body.country || '',
-            sector: body.sector || '',
-            inquiryType: body.inquiryType || '',
-            message: body.message || '',
-            consent: body.consent ? 'Yes' : 'No',
-        };
+  // Botların doldurduğu gizli alan: sessizce kabul edilmiş gibi yanıtla, iletme.
+  if (metin(body.website, 200)) return NextResponse.json({ ok: true })
 
-        // 3. Log for debug (user can see this in server logs)
-        console.log('[Form Submission]', payload);
+  const fullName = metin(body.fullName, 80)
+  const workEmail = metin(body.workEmail, 120)
+  if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail) || body.consent !== true) {
+    return NextResponse.json({ ok: false, message: 'Ad, e-posta ve onay gerekli.' }, { status: 400 })
+  }
 
-        // 4. Forward to n8n Webhook
-        const n8nWebhookUrl = process.env.N8N_WEBHOOK_URL;
-        
-        if (n8nWebhookUrl) {
-            try {
-                const n8nResponse = await fetch(n8nWebhookUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                });
-                
-                if (!n8nResponse.ok) {
-                    console.error('[n8n-error]', await n8nResponse.text());
-                }
-            } catch (err) {
-                console.error('[n8n-fetch-error]', err);
-            }
-        } else {
-            console.warn('[n8n-warn] N8N_WEBHOOK_URL not set. Data logged but not forwarded.');
-        }
+  const url = process.env.N8N_WEBHOOK_URL
+  if (!url) {
+    console.error('[form] N8N_WEBHOOK_URL tanımlı değil, talep iletilemedi.')
+    return NextResponse.json({ ok: false, message: 'Mesaj iletilemedi.' }, { status: 502 })
+  }
 
-        return NextResponse.json({ 
-            ok: true, 
-            message: 'Submission received successfully.',
-            data: payload // Returning data for easy debugging during setup
-        });
+  // Alan adları mevcut n8n akışıyla aynı kalmalı.
+  const payload = {
+    timestamp: new Date().toISOString(),
+    siteFamily: 'tr',
+    sourceUrl: metin(body.sourceUrl, 300) || 'unknown',
+    formName: 'teklif_hatti',
+    fullName,
+    workEmail,
+    phone: metin(body.phone, 30),
+    company: metin(body.company, 100),
+    country: '',
+    sector: '',
+    inquiryType: metin(body.inquiryType, 60),
+    message: metin(body.message, 2000),
+    consent: 'Yes',
+  }
 
-    } catch (error) {
-        console.error('[submit-api-error]', error);
-        return NextResponse.json({ ok: false, message: 'Internal Server Error' }, { status: 500 });
-    }
+  try {
+    const cevap = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(9000),
+    })
+    if (!cevap.ok) throw new Error(`n8n ${cevap.status}`)
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    // Ziyaretçiye "ulaştı" demiyoruz: form, WhatsApp ve e-postaya yönlendirir.
+    console.error('[form] iletilemedi:', err instanceof Error ? err.message : err)
+    return NextResponse.json({ ok: false, message: 'Mesaj iletilemedi.' }, { status: 502 })
+  }
 }
