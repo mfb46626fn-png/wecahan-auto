@@ -1,12 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { SEKTORLER, sektorBul } from '../lib/sektorler'
 import { MAIL, WHATSAPP } from '../lib/site'
 
 type Durum = 'bos' | 'gidiyor' | 'gitti' | 'hata'
 
-export function IletisimFormu() {
+export function IletisimFormu({ sektor = '' }: { sektor?: string }) {
   const [durum, setDurum] = useState<Durum>('bos')
+  const [secili, setSecili] = useState(sektorBul(sektor)?.ad ?? '')
+
+  // Demodaki "Bunu firmam için istiyorum" düğmesi ?sektor=makine ile gelir.
+  useEffect(() => {
+    const gelen = sektorBul(new URLSearchParams(window.location.search).get('sektor') ?? '')
+    if (gelen) setSecili(gelen.ad)
+  }, [])
 
   async function gonder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -44,7 +52,14 @@ export function IletisimFormu() {
       <label>Firma<input name="company" required maxLength={100} autoComplete="organization" /></label>
       <label>E-posta<input name="workEmail" type="email" required maxLength={120} autoComplete="email" /></label>
       <label>Telefon, isterseniz<input name="phone" type="tel" maxLength={30} autoComplete="tel" /></label>
-      <label className="tam">Hangi paket
+      <label>Sektörünüz
+        <select name="sector" value={secili} onChange={(e) => setSecili(e.target.value)} required>
+          <option value="" disabled>Seçin</option>
+          {SEKTORLER.map((q) => <option key={q.yol}>{q.ad}</option>)}
+          <option>Başka bir sektör</option>
+        </select>
+      </label>
+      <label>Hangi paket
         <select name="inquiryType" defaultValue="Emin değilim">
           <option>Emin değilim</option>
           <option>Takip</option>

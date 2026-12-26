@@ -6,18 +6,20 @@ const TOPLAM = 180 // 09.00 - 12.00, dakika
 const SINIR = 120
 const SON = 130
 
-const TALEPLER = [
-  { firma: 'Al Noor Home', ulke: 'Irak', geldi: 5, cevap: null },
-  { firma: 'Casa Forno', ulke: 'Romanya', geldi: 20, cevap: 65 },
-  { firma: 'Yıldız Züccaciye', ulke: 'Mersin', geldi: 90, cevap: null },
-] as const
+const ZAMAN: Array<{ geldi: number; cevap: number | null }> = [
+  { geldi: 5, cevap: null },
+  { geldi: 20, cevap: 65 },
+  { geldi: 90, cevap: null },
+]
+const KARISIK: [string, string][] = [['Al Rafidain Foods', 'Irak'], ['Casa Forno', 'Romanya'], ['Sahil Restoran', 'İskenderun']]
 
 const saat = (dk: number) => `${String(9 + Math.floor(dk / 60)).padStart(2, '0')}.${String(dk % 60).padStart(2, '0')}`
 const sure = (dk: number) =>
   dk < 60 ? `${dk} dk` : `${Math.floor(dk / 60)} sa${dk % 60 ? ` ${dk % 60} dk` : ''}`
 const yuzde = (dk: number) => `${(dk / TOPLAM) * 100}%`
 
-export function BeklemeTahtasi() {
+export function BeklemeTahtasi({ talepler = KARISIK }: { talepler?: [string, string][] }) {
+  const TALEPLER = ZAMAN.map((z, i) => ({ ...z, firma: talepler[i][0], ulke: talepler[i][1] }))
   const [t, setT] = useState(100)
   const elle = useRef(false)
 

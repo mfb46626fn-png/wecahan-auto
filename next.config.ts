@@ -19,6 +19,10 @@ const eski: Array<[string, string]> = [
 ]
 
 const nextConfig: NextConfig = {
+  // Demolar public/demo altında duran bağımsız sayfalardır.
+  async rewrites() {
+    return [{ source: '/demo/:sektor', destination: '/demo/:sektor/index.html' }]
+  },
   async redirects() {
     return [
       // global. geçici olarak kapalı: 302, ileride geri açılabilir.

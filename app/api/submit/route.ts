@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     phone: metin(body.phone, 30),
     company: metin(body.company, 100),
     country: '',
-    sector: '',
+    sector: metin(body.sector, 60),
     inquiryType: metin(body.inquiryType, 60),
     message: metin(body.message, 2000),
     consent: 'Yes',

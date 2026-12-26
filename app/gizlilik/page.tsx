@@ -11,11 +11,11 @@ export default function Gizlilik() {
   return (
     <article className="kap duz">
       <h1>Gizlilik ve KVKK aydınlatma metni</h1>
-      <p className="tarih">Son güncelleme: 25 Aralık 2026</p>
+      <p className="tarih">Son güncelleme: 26 Aralık 2026</p>
       <p>Bu metin, auto.wecahan.com adresinde bize verdiğiniz bilgilerle ne yaptığımızı anlatır. Veri sorumlusu We CaHan Auto’dur. Bize <a href={`mailto:${MAIL}`}>{MAIL}</a> adresinden ulaşabilirsiniz.</p>
 
       <h2>Hangi bilgileri alıyoruz</h2>
-      <p>İletişim formunda adınızı, firmanızı, e-posta adresinizi, isterseniz telefonunuzu, seçtiğiniz paketi ve mesajınızı alırız. WhatsApp veya e-postayla yazarsanız o yazışmadaki bilgileri görürüz.</p>
+      <p>İletişim formunda adınızı, firmanızı, e-posta adresinizi, isterseniz telefonunuzu, sektörünüzü, seçtiğiniz paketi ve mesajınızı alırız. WhatsApp veya e-postayla yazarsanız o yazışmadaki bilgileri görürüz.</p>
 
       <h2>Neden alıyoruz</h2>
       <p>Mesajınızı cevaplamak, teklif hazırlamak ve anlaşırsak işi yürütmek için. Hukuki sebep, bir sözleşmenin kurulması için gerekli olması ve taleplere cevap vermekteki meşru menfaatimizdir. Bilgilerinizi satmayız, reklam için başkasına vermeyiz.</p>
