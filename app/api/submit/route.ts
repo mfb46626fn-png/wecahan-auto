@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
+import { MAIL } from '../../../lib/site'
 
 const metin = (v: unknown, sinir: number) => (typeof v === 'string' ? v.trim().slice(0, sinir) : '')
+const tekSatir = (v: unknown, sinir: number) => metin(v, sinir).replace(/\s+/g, ' ')
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>
@@ -13,43 +16,51 @@ export async function POST(request: NextRequest) {
   // Botların doldurduğu gizli alan: sessizce kabul edilmiş gibi yanıtla, iletme.
   if (metin(body.website, 200)) return NextResponse.json({ ok: true })
 
-  const fullName = metin(body.fullName, 80)
-  const workEmail = metin(body.workEmail, 120)
-  if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail) || body.consent !== true) {
+  const ad = tekSatir(body.fullName, 80)
+  const eposta = tekSatir(body.workEmail, 120)
+  if (!ad || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(eposta) || body.consent !== true) {
     return NextResponse.json({ ok: false, message: 'Ad, e-posta ve onay gerekli.' }, { status: 400 })
   }
 
-  const url = process.env.N8N_WEBHOOK_URL
-  if (!url) {
-    console.error('[form] N8N_WEBHOOK_URL tanımlı değil, talep iletilemedi.')
+  // Talebi gönderen Gmail hesabı ve o hesabın uygulama şifresi. Google şifreyi boşluklu gösterir, boşluksuz kullanılır.
+  const hesap = process.env.GMAIL_USER?.trim()
+  const sifre = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '')
+  if (!hesap || !sifre) {
+    console.error('[form] GMAIL_USER ya da GMAIL_APP_PASSWORD tanımlı değil, talep iletilemedi.')
     return NextResponse.json({ ok: false, message: 'Mesaj iletilemedi.' }, { status: 502 })
   }
 
-  // Alan adları mevcut n8n akışıyla aynı kalmalı.
-  const payload = {
-    timestamp: new Date().toISOString(),
-    siteFamily: 'tr',
-    sourceUrl: metin(body.sourceUrl, 300) || 'unknown',
-    formName: 'teklif_hatti',
-    fullName,
-    workEmail,
-    phone: metin(body.phone, 30),
-    company: metin(body.company, 100),
-    country: '',
-    sector: metin(body.sector, 60),
-    inquiryType: metin(body.inquiryType, 60),
-    message: metin(body.message, 2000),
-    consent: 'Yes',
-  }
+  const firma = tekSatir(body.company, 100)
+  const satirlar = [
+    ['Ad soyad', ad],
+    ['Firma', firma],
+    ['E-posta', eposta],
+    ['Telefon', tekSatir(body.phone, 30)],
+    ['Sektör', tekSatir(body.sector, 60)],
+    ['Paket', tekSatir(body.inquiryType, 60)],
+    ['Sayfa', tekSatir(body.sourceUrl, 300)],
+  ]
 
   try {
-    const cevap = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(9000),
+    const posta = nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: { user: hesap, pass: sifre },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 8000,
     })
-    if (!cevap.ok) throw new Error(`n8n ${cevap.status}`)
+    // Gmail mesajı kabul etmezse sendMail hata verir; "ulaştı" yazısı yalnızca kabulden sonra çıkar.
+    await posta.sendMail({
+      from: { name: 'We CaHan Auto site formu', address: hesap },
+      to: [...new Set([MAIL, hesap])],
+      replyTo: { name: ad, address: eposta },
+      subject: `Siteden yeni talep: ${firma || ad}`,
+      text:
+        satirlar.map(([baslik, deger]) => `${baslik}: ${deger || 'yazılmadı'}`).join('\n') +
+        `\n\nMesaj:\n${metin(body.message, 2000) || 'yazılmadı'}\n\nBu maili yanıtlarsanız cevabınız doğrudan müşteriye gider.`,
+    })
     return NextResponse.json({ ok: true })
   } catch (err) {
     // Ziyaretçiye "ulaştı" demiyoruz: form, WhatsApp ve e-postaya yönlendirir.

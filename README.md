@@ -6,7 +6,7 @@ auto.wecahan.com kodu. Next.js, Vercel'de yayınlanır (`main` dalına gönderil
 - Sektör metinleri: `lib/sektorler.ts`
 - Paketler, fiyatlar, sorular, iletişim: `components/Bolumler.tsx`
 - WhatsApp, e-posta, dolan kuruluş yeri: `lib/site.ts`. Her satışta `DOLAN_YER` 1 artar, 3 olunca site normal fiyata geçer.
-- Form gönderimi: `app/api/submit/route.ts`. `N8N_WEBHOOK_URL` Vercel'de tanımlı olmalı; n8n cevap vermezse form ziyaretçiye hata gösterir.
+- Form gönderimi: `app/api/submit/route.ts`. Talep Gmail üzerinden `lib/site.ts` içindeki `MAIL` adresine ve gönderen hesaba mail olur. Vercel'de iki değişken gerekir: `GMAIL_USER` (gönderen Gmail adresi) ve `GMAIL_APP_PASSWORD` (o hesabın uygulama şifresi). Mail gitmezse form ziyaretçiye hata gösterir. `N8N_WEBHOOK_URL` artık kullanılmıyor.
 - tr. ve global. yönlendirmeleri, eski sayfa adresleri, demo adresleri: `next.config.ts`
 
 ## Demolar
