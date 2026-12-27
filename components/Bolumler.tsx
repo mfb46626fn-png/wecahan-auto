@@ -13,8 +13,8 @@ const satirlar: Array<[string, string, string]> = [
 ]
 
 const ekler = [
-  ['Her ek 20 ürün', '2.000 TL'],
-  ['Her ek dil', '3.000 TL'],
+  ['Her ek 20 ürün', '4.000 TL'],
+  ['Her ek dil', '6.000 TL'],
   ['WhatsApp’tan otomatik bildirim', '6.000 TL, Meta’nın mesaj ücreti ayrıca'],
   ['Muhasebe veya stok programı bağlantısı', '15.000 TL’den başlar'],
 ]
