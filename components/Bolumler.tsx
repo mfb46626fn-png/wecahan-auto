@@ -65,13 +65,13 @@ export function Paketler() {
         <tbody>
           <tr className="fiyat">
             <th scope="row">Kurulum, bir kez</th>
-            <Fiyat simdi="10.000" sonra="15.000" />
-            <Fiyat simdi="15.000" sonra="25.000" />
+            <Fiyat simdi="20.000" sonra="30.000" />
+            <Fiyat simdi="30.000" sonra="50.000" />
           </tr>
           <tr className="fiyat">
             <th scope="row">Aylık</th>
-            <Fiyat simdi="1.500" sonra="2.500" />
-            <Fiyat simdi="1.500" sonra="2.500" />
+            <Fiyat simdi="2.500" sonra="3.500" />
+            <Fiyat simdi="2.500" sonra="3.500" />
           </tr>
           {satirlar.map(([ad, a, b]) => (
             <tr key={ad}><th scope="row">{ad}</th><td>{a}</td><td>{b}</td></tr>
