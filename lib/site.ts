@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://auto.wecahan.com'
 export const MAIL = 'info@wecahan.com'
-export const WHATSAPP = 'https://wa.me/905451203152'
-export const WHATSAPP_GORUNEN = '0545 120 31 52'
+export const WHATSAPP = 'https://wa.me/905422176903'
+export const WHATSAPP_GORUNEN = '0542 217 69 03'
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID_CENTER || 'G-TPYGPBQ09T'
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID_CENTER || 'w1szy8gv36'
 
