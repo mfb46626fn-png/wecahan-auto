@@ -8,9 +8,9 @@ import { Footer } from '../components/Footer'
 import { Analytics } from '../components/Analytics'
 import { SITE_URL } from '../lib/site'
 
-const baslik = 'We CaHan Auto | Üreticiler için teklif takibi ve katalog sitesi'
+const baslik = 'We CaHan Auto | Keşif, teklif ve başvuru takibi'
 const aciklama =
-  'Sitenizden gelen teklif talepleri tek listeye düşer, 2 saat cevapsız kalırsa size haber gelir. Türkçe, İngilizce ve Arapça katalog sitesi.'
+  'Güneş enerjisi, şarj istasyonu, klinik ve üretici firmalar için takip paneli. Talepler tek listede toplanır, 2 saat cevapsız kalırsa size haber gelir.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

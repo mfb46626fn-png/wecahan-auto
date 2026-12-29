@@ -7,6 +7,7 @@ export function Header() {
         <Image src="/logos/new-logo.png" alt="" width={2702} height={423} sizes="200px" priority />
       </a>
       <nav aria-label="Ana menü">
+        <a href="/#sektorler">Sektörler</a>
         <a href="/#demolar">Demolar</a>
         <a href="/#nasil-calisir">Nasıl çalışır</a>
         <a href="/#paketler">Paketler</a>

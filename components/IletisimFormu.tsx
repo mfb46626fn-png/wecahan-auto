@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { HIZMETLER, hizmetBul } from '../lib/hizmetler'
 import { SEKTORLER, sektorBul } from '../lib/sektorler'
 import { MAIL, WHATSAPP } from '../lib/site'
 
@@ -8,11 +9,12 @@ type Durum = 'bos' | 'gidiyor' | 'gitti' | 'hata'
 
 export function IletisimFormu({ sektor = '' }: { sektor?: string }) {
   const [durum, setDurum] = useState<Durum>('bos')
-  const [secili, setSecili] = useState(sektorBul(sektor)?.ad ?? '')
+  const [secili, setSecili] = useState((hizmetBul(sektor) ?? sektorBul(sektor))?.ad ?? '')
 
   // Demodaki "Bunu firmam için istiyorum" düğmesi ?sektor=makine ile gelir.
   useEffect(() => {
-    const gelen = sektorBul(new URLSearchParams(window.location.search).get('sektor') ?? '')
+    const yol = new URLSearchParams(window.location.search).get('sektor') ?? ''
+    const gelen = hizmetBul(yol) ?? sektorBul(yol)
     if (gelen) setSecili(gelen.ad)
   }, [])
 
@@ -55,7 +57,7 @@ export function IletisimFormu({ sektor = '' }: { sektor?: string }) {
       <label>Sektörünüz
         <select name="sector" value={secili} onChange={(e) => setSecili(e.target.value)} required>
           <option value="" disabled>Seçin</option>
-          {SEKTORLER.map((q) => <option key={q.yol}>{q.ad}</option>)}
+          {[...HIZMETLER, ...SEKTORLER].map((q) => <option key={q.yol}>{q.ad}</option>)}
           <option>Başka bir sektör</option>
         </select>
       </label>
@@ -67,7 +69,7 @@ export function IletisimFormu({ sektor = '' }: { sektor?: string }) {
           <option>Başka bir iş</option>
         </select>
       </label>
-      <label className="tam">Teklif talepleri şu an size nasıl geliyor?
+      <label className="tam">Talepler ya da başvurular şu an size nasıl geliyor?
         <textarea name="message" rows={4} maxLength={2000} placeholder="Örneğin: e-posta ve WhatsApp’tan, iki kişi bakıyor" />
       </label>
       <div className="tuzak" aria-hidden="true">

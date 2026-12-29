@@ -11,14 +11,14 @@ const ZAMAN: Array<{ geldi: number; cevap: number | null }> = [
   { geldi: 20, cevap: 65 },
   { geldi: 90, cevap: null },
 ]
-const KARISIK: [string, string][] = [['Al Rafidain Foods', 'Irak'], ['Casa Forno', 'Romanya'], ['Sahil Restoran', 'İskenderun']]
+const KARISIK: [string, string][] = [['Çatı GES keşfi', 'Konya'], ['Diş başvurusu', 'Almanya'], ['Site otoparkı şarjı', 'Ankara']]
 
 const saat = (dk: number) => `${String(9 + Math.floor(dk / 60)).padStart(2, '0')}.${String(dk % 60).padStart(2, '0')}`
 const sure = (dk: number) =>
   dk < 60 ? `${dk} dk` : `${Math.floor(dk / 60)} sa${dk % 60 ? ` ${dk % 60} dk` : ''}`
 const yuzde = (dk: number) => `${(dk / TOPLAM) * 100}%`
 
-export function BeklemeTahtasi({ talepler = KARISIK }: { talepler?: [string, string][] }) {
+export function BeklemeTahtasi({ talepler = KARISIK, dipnot = 'Kayıtlar örnektir.' }: { talepler?: [string, string][]; dipnot?: string }) {
   const TALEPLER = ZAMAN.map((z, i) => ({ ...z, firma: talepler[i][0], ulke: talepler[i][1] }))
   const [t, setT] = useState(100)
   const elle = useRef(false)
@@ -89,7 +89,7 @@ export function BeklemeTahtasi({ talepler = KARISIK }: { talepler?: [string, str
               ? `${sure(gecen)} sonra cevaplandı`
               : `${sure(gecen)} bekliyor`
           return (
-            <li key={q.firma} className={`tahta-satir ${durum}`}>
+            <li key={q.geldi} className={`tahta-satir ${durum}`}>
               <div className="kim">
                 <b>{q.firma}</b> <span>{q.ulke}</span>
               </div>
@@ -117,7 +117,7 @@ export function BeklemeTahtasi({ talepler = KARISIK }: { talepler?: [string, str
             </>
           )}
         </div>
-        <p>Firma adları örnektir.</p>
+        <p>{dipnot}</p>
       </div>
     </div>
   )

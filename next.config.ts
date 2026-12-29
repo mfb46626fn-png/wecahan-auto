@@ -12,7 +12,7 @@ const eski: Array<[string, string]> = [
   ['/iletisim', '/#iletisim'],
   ['/contact', '/#iletisim'],
   ['/why-us', '/'],
-  ['/klinikler', '/'],
+  ['/klinikler', '/klinik'],
   ['/muhasebe-ofisleri', '/'],
   ['/privacy', '/gizlilik'],
   ['/terms', '/kullanim-sartlari'],

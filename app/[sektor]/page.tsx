@@ -3,16 +3,28 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { BeklemeTahtasi } from '../../components/BeklemeTahtasi'
 import { Iletisim, Paketler, Sorular } from '../../components/Bolumler'
+import { HizmetSayfasi } from '../../components/HizmetSayfasi'
 import { Nasil } from '../../components/Nasil'
+import { HIZMETLER, hizmetBul } from '../../lib/hizmetler'
 import { SEKTORLER, demoYolu, sektorBul } from '../../lib/sektorler'
 
 type Props = { params: Promise<{ sektor: string }> }
 
 export const dynamicParams = false
-export const generateStaticParams = () => SEKTORLER.map((s) => ({ sektor: s.yol }))
+export const generateStaticParams = () => [...HIZMETLER, ...SEKTORLER].map((s) => ({ sektor: s.yol }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = sektorBul((await params).sektor)
+  const { sektor } = await params
+  const h = hizmetBul(sektor)
+  if (h) {
+    return {
+      title: h.title,
+      description: h.aciklama,
+      alternates: { canonical: `/${h.yol}` },
+      openGraph: { title: h.title, description: h.aciklama, url: `/${h.yol}`, siteName: 'We CaHan Auto', locale: 'tr_TR', type: 'website', images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }] },
+    }
+  }
+  const s = sektorBul(sektor)
   if (!s) return {}
   const title = `${s.ad} üreticileri için teklif takibi ve katalog sitesi`
   return {
@@ -24,7 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SektorSayfasi({ params }: Props) {
-  const s = sektorBul((await params).sektor)
+  const { sektor } = await params
+  const h = hizmetBul(sektor)
+  if (h) return <HizmetSayfasi h={h} />
+  const s = sektorBul(sektor)
   if (!s) notFound()
   return (
     <>

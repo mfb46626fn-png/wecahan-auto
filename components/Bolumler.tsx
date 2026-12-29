@@ -20,13 +20,13 @@ const ekler = [
 ]
 
 const sorular = [
-  ['Sektörümüz listede yok, sistem bize uyar mı?', 'Fiyatı teklifle verilen her üründe uyar. Panel aynı kalır; ürünler, ölçüler, renkler ve metinler sizin işinize göre girilir.'],
+  ['Sektörümüz listede yok, sistem bize uyar mı?', 'Müşteriniz önce keşif, teklif ya da bilgi istiyorsa uyar. Panel aynı kalır; aşamalar, form soruları ve metinler sizin işinize göre girilir.'],
   ['Sitemiz var, onu değiştirmek zorunda mıyız?', 'Hayır. Takip paketinde sitenize yalnızca teklif formunu ekleriz, geri kalanına dokunmayız.'],
   ['Ödeme nasıl yapılıyor?', 'Kurulum ücretinin yarısı işe başlarken, yarısı teslimde ödenir. Aylık ücret site yayına girince başlar.'],
   ['Teslim süresi ne zaman başlıyor?', 'Logo, ürün listesi, fotoğraflar ve iletişim bilgileri elimize geçince. Taslağı gördükten sonra 2 düzeltme turu hakkınız var.'],
   ['Alan adı kimin üzerine oluyor?', 'Sizin. Alan adını firmanız adına alırsınız, ücretini de siz ödersiniz.'],
   ...(KURULUS_ACIK
-    ? [['Referansınız var mı?', `Bu paketi yeni çıkardık, ${DOLAN_YER ? 'referanslarımız yeni oluşuyor' : 'henüz yok'}. İlk ${KURULUS_YERI} firmanın fiyatı bu yüzden düşük. Karşılığında yazılı yorum ve logonuzu kullanma izni istiyoruz. Karar vermeden önce sektörünüzün demosunu kendi telefonunuzdan deneyin.`]]
+    ? [['Referansınız var mı?', `Bu paketi yeni çıkardık, ${DOLAN_YER ? 'referanslarımız yeni oluşuyor' : 'henüz yok'}. İlk ${KURULUS_YERI} firmanın fiyatı bu yüzden düşük. Karşılığında yazılı yorum ve logonuzu kullanma izni istiyoruz. Karar vermeden önce hazır demolardan birini kendi telefonunuzdan deneyin.`]]
     : []),
   ['Paketlerde olmayan bir iş yaptırabilir miyiz?', 'Evet. Önce mevcut işleyişinizi inceleriz. Bu inceleme ücretlidir, işi bize yaptırırsanız ücreti toplamdan düşeriz.'],
 ]
